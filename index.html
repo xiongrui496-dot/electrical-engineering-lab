@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大白学长 · 电气工程基础实验室</title>
+<meta name="description" content="依据罗毅《电气工程基础》（高教社，2020）11章81节编排：知识点精讲、重点标红、论文级公式排版、典型计算例题全解与8大互动仿真。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23145fea'/%3E%3Cpath d='M22 6L11 22h8l-1 12 11-16h-8l1-12z' fill='white' stroke='white' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="styles.css">
+<script id="bootAuth">try{let r=localStorage.getItem('eeAuth');if(!r){const m=document.cookie.match(/(?:^|;\s*)eeAuth=([^;]+)/);if(m){r=decodeURIComponent(m[1]);try{localStorage.setItem('eeAuth',r)}catch{}}}const a=JSON.parse(r||'null');if(a&&a.t==='1c46f3329be9b08aecfdceae1e99863475b2fdd0305b62258bc321c5f65416e8')document.documentElement.classList.add('unlocked')}catch{}</script>
+</head>
+<body>
+<section id="authGate" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#145fea"/>
+        <path d="M22 7L11 22h8l-1 11 11-15h-8l1-11z" fill="white" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+      </svg>
+      <b>大白学长</b>
+      <span class="pill">BUFF 电气考研</span>
+    </div>
+    <h1 id="authTitle">验证口令进入《电气工程基础》</h1>
+    <p class="auth-sub">依据罗毅《电气工程基础》（高教社，2020）全 11 章 81 节编排，含<strong>重点标红</strong>、完整计算例题与 8 大互动仿真。本设备仅需验证一次口令，验证后自动长期记住，下次打开免重输。</p>
+    <form id="authForm" novalidate aria-labelledby="authTitle">
+      <div class="field">
+        <label for="authName">你的昵称 <span class="opt-tag">选填</span></label>
+        <input id="authName" name="nickname" type="text" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="24" enterkeyhint="next" aria-describedby="authNameHelp" placeholder="如：小明（共用设备时用于区分进度）">
+        <span id="authNameHelp" class="field-help">一人一设备可不填；多人共用同一台电脑或平板时，填写各自昵称即可隔离学习进度。</span>
+      </div>
+      <div class="field">
+        <label for="authPass">访问口令 <span class="req-mark" aria-hidden="true">*</span></label>
+        <div class="pass-wrap">
+          <input id="authPass" name="password" type="password" inputmode="numeric" autocomplete="current-password" enterkeyhint="done" maxlength="16" required aria-describedby="authPassHelp authErr" placeholder="请输入 4 位数字口令">
+          <button id="togglePass" type="button" class="pass-toggle" aria-pressed="false" aria-label="显示口令">显示</button>
+        </div>
+        <span id="authPassHelp" class="field-help">输入课程群或讲义提供的访问口令。</span>
+        <div id="authErr" class="auth-err" role="status" aria-live="polite"></div>
+      </div>
+      <button type="submit" class="main auth-btn">进入电气工程基础实验室</button>
+    </form>
+    <div class="auth-foot">本设备验证一次后长期免输口令；换手机/电脑可通过底部「备份 / 恢复进度」迁移。</div>
+  </div>
+</section>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#1.1" id="brandHome" aria-label="回到 1.1 节">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#145fea"/>
+        <path d="M22 7L11 22h8l-1 11 11-15h-8l1-11z" fill="white" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+      </svg>
+      <b>大白学长</b>
+      <span class="brand-sub">电气工程基础</span>
+    </a>
+    <nav id="trackNav" class="track-nav" aria-label="知识模块"></nav>
+    <div class="header-actions">
+      <button type="button" id="openLabsBtn" class="btn-lab-nav">8 大仿真</button>
+      <button type="button" id="openBook" class="btn-catalog">☰ 全书目录</button>
+    </div>
+  </div>
+</header>
+
+<main id="appMain">
+  <section class="nav-strip" aria-label="章节导航">
+    <div id="chapBar" class="chap-bar"></div>
+    <nav id="secNav" class="sec-nav" aria-label="本章节列表"></nav>
+  </section>
+
+  <section class="hero-card" id="secHero">
+    <div class="hero-top">
+      <div class="eyebrow-row">
+        <span class="eyebrow" id="secEyebrow"></span>
+        <span class="tier-badge" id="secTier"></span>
+        <span class="badge-ex" id="secExBadge" hidden></span>
+        <span class="badge-lab" id="secLabBadge" hidden>含互动仿真</span>
+      </div>
+      <div class="tools-row" id="tools">
+        <button type="button" id="focusRedBtn" aria-pressed="false" title="淡化非重点文字，仅高亮红色必考内容">重点标红速览</button>
+        <button type="button" id="toggleAllExBtn" aria-expanded="true" hidden>折叠全部解答</button>
+        <button type="button" id="shareBtn">分享本节</button>
+        <button type="button" id="doneTopBtn" class="main">标记已学</button>
+      </div>
+    </div>
+    <h1 id="secTitle"></h1>
+    <p id="secLead" class="sec-lead"></p>
+    <div id="anchorBar" class="anchor-bar" aria-label="本节快速跳转"></div>
+    <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="redSummaryCard" class="red-summary" aria-labelledby="redSummaryHeading" hidden>
+    <div class="red-summary-head">
+      <h2 id="redSummaryHeading">本节必背红线 · 重点标红速记</h2>
+      <span class="red-pill">考研高频</span>
+    </div>
+    <ul id="redSummaryList" class="red-summary-list"></ul>
+  </section>
+
+  <section id="labSection" class="panel lab-panel" aria-labelledby="labHeading" hidden>
+    <div class="panel-head">
+      <h2 id="labHeading">互动仿真实验台</h2>
+      <span class="pill" id="labTag">可调参数</span>
+    </div>
+    <div id="labMount"></div>
+  </section>
+
+  <section id="formulaSection" class="panel" aria-labelledby="formulaHeading" hidden>
+    <div class="panel-head">
+      <h2 id="formulaHeading">核心公式与论文规范排版</h2>
+      <span class="pill" id="formulaCount"></span>
+    </div>
+    <div id="formulaGrid" class="formula-grid"></div>
+  </section>
+
+  <section id="knowledgeSection" class="panel" aria-labelledby="knowledgeHeading">
+    <div class="panel-head">
+      <h2 id="knowledgeHeading">教材知识点精讲 · 重点标红</h2>
+      <span class="pill">罗毅版体系</span>
+    </div>
+    <div id="knowledgeBlocks" class="knowledge-blocks"></div>
+  </section>
+
+  <section id="exampleSection" class="panel example-section" aria-labelledby="exampleHeading" hidden>
+    <div class="panel-head">
+      <h2 id="exampleHeading">典型计算题与例题精解</h2>
+      <div class="panel-head-actions">
+        <span class="pill pill-ex" id="exampleCount"></span>
+        <button type="button" id="toggleAllExInner" class="btn-subtle" aria-expanded="true">折叠全部解答</button>
+      </div>
+    </div>
+    <div id="exampleList" class="example-list"></div>
+  </section>
+
+  <section id="pitfallSection" class="panel pitfall-panel" aria-labelledby="pitfallHeading" hidden>
+    <div class="panel-head">
+      <h2 id="pitfallHeading">高频易错红线与课后自测</h2>
+      <span class="red-pill">考前必看</span>
+    </div>
+    <div id="pitfallBox" class="pitfall-box" hidden>
+      <h3 class="sub-red-title">易错红线提醒</h3>
+      <ul id="pitfallList" class="pitfall-list"></ul>
+    </div>
+    <div id="checkBox" class="check-box" hidden>
+      <h3 class="sub-blue-title">概念自测问答</h3>
+      <div id="checkList" class="accordion check-list"></div>
+    </div>
+  </section>
+
+  <footer class="pager-bar">
+    <button type="button" id="prevBtn">← 上一节</button>
+    <button type="button" id="doneBtn" class="btn-done">标记已学</button>
+    <button type="button" id="nextBtn" class="main">下一节 →</button>
+  </footer>
+
+  <div id="userBar" class="user-bar" role="region" aria-label="学习进度与账号">
+    <div class="user-info">
+      <span class="user-dot" aria-hidden="true"></span>
+      <span id="userLabel">当前设备 · 独立进度</span>
+      <span id="userProg" class="user-prog">0 / 81 已学</span>
+    </div>
+    <div class="user-actions">
+      <button type="button" id="backupBtn">备份 / 恢复进度</button>
+      <button type="button" id="switchUserBtn">昵称 / 切换</button>
+    </div>
+  </div>
+
+  <div class="book-footer">
+    大白学长 · BUFF 电气考研　|　依据罗毅《电气工程基础》（高等教育出版社，2020，ISBN 978-7-04-054760-3）全 11 章 81 节目录编排<br>
+    原创精讲与典型例题解析，供复习与教学演示；本设备验证一次口令后自动长期记住，个人学习进度独立保存。
+  </div>
+</main>
+
+<dialog id="bookDlg" class="modal-wide" closedby="any" aria-labelledby="bookDlgTitle">
+  <div class="dlg-sticky">
+    <div class="dlg-head">
+      <h2 id="bookDlgTitle">全书目录 · 11 章 81 节</h2>
+      <small id="bookProgress" class="muted"></small>
+      <button type="button" id="closeBook" class="end">关闭 ×</button>
+    </div>
+    <div class="prog-bar" aria-hidden="true"><span id="progFill"></span></div>
+    <input id="searchInput" type="search" placeholder="搜索章节、红标重点、公式、例题，如 标幺制、费兰蒂、消弧线圈、面积定则、三段式">
+    <div class="filter-chips" id="filterChips" role="group" aria-label="目录筛选">
+      <button type="button" data-filter="all" class="chip active">全部 (81)</button>
+      <button type="button" data-filter="ex" class="chip">含计算例题</button>
+      <button type="button" data-filter="lab" class="chip">含互动仿真</button>
+      <button type="button" data-filter="base" class="chip">基础篇</button>
+      <button type="button" data-filter="adv" class="chip">进阶篇</button>
+      <button type="button" data-filter="todo" class="chip">未学</button>
+    </div>
+  </div>
+  <div id="catalogList" class="catalog-list"></div>
+</dialog>
+
+<dialog id="labsDlg" class="modal-mid" closedby="any" aria-labelledby="labsDlgTitle">
+  <div class="dlg-sticky">
+    <div class="dlg-head">
+      <h2 id="labsDlgTitle">8 大互动工程仿真直达</h2>
+      <button type="button" id="closeLabsDlg" class="end">关闭 ×</button>
+    </div>
+    <p class="dlg-desc">点击任意实验台，直接跳转到对应章节并展开实时仿真面板：</p>
+  </div>
+  <div id="labsDirGrid" class="labs-dir-grid"></div>
+</dialog>
+
+<dialog id="backupDlg" class="modal-mid" closedby="any" aria-labelledby="backupTitle">
+  <div class="dlg-head">
+    <h2 id="backupTitle">备份 / 恢复学习进度</h2>
+    <button type="button" class="end" id="closeBackup">关闭 ×</button>
+  </div>
+  <p class="dlg-desc">换手机或电脑继续学习时，复制下方专属进度码，在新设备粘贴并点击「导入并合并」即可同步当前进度。</p>
+  <div class="field">
+    <label for="backupExport">当前导出进度码</label>
+    <textarea id="backupExport" readonly spellcheck="false" aria-label="当前导出进度码"></textarea>
+    <div><button type="button" id="copyBackup" class="main btn-sm">复制进度码</button></div>
+  </div>
+  <div class="field" style="margin-top:14px">
+    <label for="backupImport">导入进度码</label>
+    <textarea id="backupImport" spellcheck="false" placeholder="粘贴其他设备导出的 EE1:... 进度码"></textarea>
+    <div class="flex-row">
+      <button type="button" id="importBackup" class="main btn-sm">导入并合并</button>
+      <button type="button" id="replaceBackup" class="btn-sm">覆盖当前进度</button>
+    </div>
+  </div>
+  <div id="backupMsg" class="backup-msg" role="status" aria-live="polite"></div>
+</dialog>
+
+<dialog id="userDlg" class="modal-sm" closedby="any" aria-labelledby="userDlgTitle">
+  <div class="dlg-head">
+    <h2 id="userDlgTitle">昵称与进度切换</h2>
+    <button type="button" class="end" id="closeUserDlg">关闭 ×</button>
+  </div>
+  <p class="dlg-desc">本设备已验证过口令，切换或修改昵称<strong>无需重新输入口令</strong>，不同昵称的进度彼此独立保存。</p>
+  <form id="userForm" novalidate>
+    <div class="field">
+      <label for="editName">当前学习昵称 <span class="opt-tag">选填</span></label>
+      <input id="editName" name="nickname" type="text" maxlength="24" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="留空表示按当前设备保存">
+    </div>
+    <button type="submit" class="main btn-full">保存并切换（免重输口令）</button>
+  </form>
+  <div class="user-dlg-lock">
+    <span>若使用公共电脑，离开时可手动锁定。</span>
+    <button type="button" id="lockNowBtn">退出并锁定本机</button>
+  </div>
+</dialog>
+
+<script src="katex/katex.min.js"></script>
+<script src="data/ch01-02.js"></script>
+<script src="data/ch03-04.js"></script>
+<script src="data/ch05.js"></script>
+<script src="data/ch06.js"></script>
+<script src="data/ch07-08.js"></script>
+<script src="data/ch09-11.js"></script>
+<script src="labs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
