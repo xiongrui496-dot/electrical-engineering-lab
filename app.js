@@ -23,10 +23,23 @@
     });
   });
 
+  const whutData = window.EE_WHUT_EXAMS || null;
+  const whutBySec = new Map();
+  const whutWritten = whutData ? [...(whutData.written2026 || []), ...(whutData.writtenPast || [])] : [];
+  const whutIntPro = whutData && whutData.interview2026 ? (whutData.interview2026.proQuestions || []) : [];
+  [...whutWritten, ...whutIntPro].forEach(item => {
+    if (item.secId && secMap.has(item.secId)) {
+      if (!whutBySec.has(item.secId)) whutBySec.set(item.secId, []);
+      whutBySec.get(item.secId).push(item);
+    }
+  });
+
   let currentUser = '';
   let completed = [];
   let currentSec = null;
   let activeFilter = 'all';
+  let activeWhutTab = '2026';
+  let activeWhutChap = 0;
 
   /* ===== Pure-JS SHA-256 ===== */
   function sha256(str) {
@@ -257,12 +270,56 @@
         + (completed.includes(sec.id) ? ' done' : '')
         + (sec.id === activeSec.id ? ' active' : '');
       let tags = '';
+      if (whutBySec.has(sec.id)) tags += '<span class="mini-tag mini-whut" title="命中武理复试真题">武理</span>';
       if (sec.examples && sec.examples.length) tags += '<span class="mini-tag mini-ex" title="含' + sec.examples.length + '道例题">例' + sec.examples.length + '</span>';
       if (sec.labId) tags += '<span class="mini-tag mini-lab" title="含互动仿真">互</span>';
       btn.innerHTML = '<span>' + escHtml(sec.num) + ' ' + renderInline(sec.title) + '</span>' + tags;
       btn.onclick = () => showSection(sec.id);
       el.appendChild(btn);
     });
+  }
+
+  /* ===== WHUT Exam Card Renderer ===== */
+  function renderWhutCard(item, opts) {
+    const inModal = !!(opts && opts.inModal);
+    const isPast = item.year === '往年经典';
+    const isInt = !item.year;
+    const yearCls = isInt ? ' int' : (isPast ? ' past' : '');
+    const yearLabel = isInt ? '2026 面试' : (item.year + (item.num ? ' 第 ' + item.num + ' 题' : ''));
+    const typeLabel = isInt ? (item.subject || '专业课高频提问') : (item.type || '简答');
+    const secJumpBtn = inModal && item.secId && secMap.has(item.secId)
+      ? '<button type="button" class="whut-jump-btn" data-whut-sec="' + escHtml(item.secId) + '">前往 ' + escHtml(item.secId) + ' 节精学 →</button>'
+      : '';
+    let bodyHtml = '';
+    if (item.steps && item.steps.length) {
+      bodyHtml += item.steps.map(st =>
+        '<div class="ex-step">'
+        + '<div class="ex-step-title">' + renderInline(st.title) + '</div>'
+        + (st.content ? '<div class="ex-step-body">' + renderInline(st.content) + '</div>' : '')
+        + (st.math ? '<div class="ex-step-math">' + renderTex(st.math, true, '') + '</div>' : '')
+        + '</div>'
+      ).join('');
+    }
+    if (item.points && item.points.length) {
+      bodyHtml += '<ul class="whut-points">' + item.points.map(p => '<li>' + renderInline(p) + '</li>').join('') + '</ul>';
+    }
+    if (item.answer) bodyHtml += '<div class="ex-answer"><strong>最终答案：</strong>' + renderInline(item.answer) + '</div>';
+    if (item.trap) bodyHtml += '<div class="ex-trap">' + renderInline(item.trap) + '</div>';
+    const rels = (item.relatedSecs || []).filter(r => secMap.has(r));
+    const relHtml = rels.length
+      ? '<div class="whut-related"><span>关联章节：</span>' + rels.map(r => '<button type="button" data-whut-sec="' + escHtml(r) + '">' + escHtml(r) + ' 节</button>').join('') + '</div>'
+      : '';
+    return '<article class="whut-card" id="' + escHtml((inModal ? 'm-' : '') + (item.id || '')) + '">'
+      + '<div class="whut-head"><div class="whut-head-left">'
+      + '<span class="whut-tag-year' + yearCls + '">' + escHtml(yearLabel) + '</span>'
+      + '<span class="whut-tag-type">' + escHtml(typeLabel) + '</span>'
+      + '<h3>' + renderInline(item.title) + '</h3>'
+      + '</div>' + secJumpBtn + '</div>'
+      + (item.question && item.question !== item.title ? '<div class="whut-problem">' + renderInline(item.question) + '</div>' : '')
+      + (item.svg ? '<div class="ex-svg">' + item.svg + '</div>' : '')
+      + '<details class="ex-details whut-details"' + (inModal ? '' : ' open') + '>'
+      + '<summary>' + (item.steps ? '查看完整分步计算与高分解析' : '查看满分参考要点与阅卷踩分点') + '</summary>'
+      + '<div class="ex-sol-body">' + bodyHtml + relHtml + '</div></details></article>';
   }
 
   /* ===== Accordion Expand/Collapse All Sync ===== */
@@ -307,6 +364,9 @@
     $('secEyebrow').textContent = '第 ' + ch.num + ' 章 · ' + ch.short + ' · ' + sec.num + ' 节';
     $('secTier').textContent = sec.tier;
     $('secTier').className = 'tier-badge' + (sec.tier === '进阶篇' ? ' adv' : '');
+    const whutHits = whutBySec.get(sec.id) || [];
+    $('secWhutBadge').hidden = !whutHits.length;
+    if (whutHits.length) $('secWhutBadge').textContent = '命中 ' + whutHits.length + ' 道武理真题';
     const exCnt = (sec.examples || []).length;
     $('secExBadge').hidden = !exCnt;
     $('secExBadge').textContent = '含 ' + exCnt + ' 道计算/分析例题';
@@ -318,6 +378,7 @@
     // Quick Anchor Bar
     const anchors = [];
     if (sec.redHighlights && sec.redHighlights.length) anchors.push(['#redSummaryCard', '必背红线', 'anchor-ex']);
+    if (whutHits.length) anchors.push(['#whutSection', '武理真题 (' + whutHits.length + ')', 'anchor-whut']);
     if (sec.labId) anchors.push(['#labSection', '互动仿真', '']);
     if (sec.formulas && sec.formulas.length) anchors.push(['#formulaSection', '核心公式 (' + sec.formulas.length + ')', '']);
     anchors.push(['#knowledgeSection', '知识点精讲', '']);
@@ -331,6 +392,19 @@
       $('redSummaryList').innerHTML = sec.redHighlights.map(h => '<li>' + renderInline(h) + '</li>').join('');
     } else {
       $('redSummaryCard').hidden = true;
+    }
+
+    // WHUT Real Exam Section Hits
+    if (whutHits.length) {
+      $('whutSection').hidden = false;
+      $('whutSecCount').textContent = '命中 ' + whutHits.length + ' 题';
+      $('whutSecList').innerHTML = whutHits.map(item => renderWhutCard(item, { inModal: false })).join('');
+      $('whutSecList').querySelectorAll('[data-whut-sec]').forEach(btn => {
+        btn.onclick = () => showSection(btn.dataset.whutSec);
+      });
+    } else {
+      $('whutSection').hidden = true;
+      $('whutSecList').innerHTML = '';
     }
 
     // Interactive Lab
@@ -453,13 +527,15 @@
   /* ===== Catalog Search & Filter ===== */
   function secSearchBlob(sec) {
     if (sec._blob) return sec._blob;
+    const whuts = whutBySec.get(sec.id) || [];
     const parts = [
       sec.num, sec.title, sec.lead, sec.tier,
       (sec.redHighlights || []).join(' '),
       (sec.formulas || []).map(f => f.name + ' ' + f.vars + ' ' + (f.note || '')).join(' '),
       (sec.blocks || []).map(b => (b.heading || '') + ' ' + (b.paragraphs || []).join(' ') + ' ' + (b.bullets || []).join(' ')).join(' '),
       (sec.examples || []).map(e => e.title + ' ' + e.problem + ' ' + (e.answer || '')).join(' '),
-      (sec.pitfalls || []).join(' ')
+      (sec.pitfalls || []).join(' '),
+      whuts.length ? '武理 武汉理工 复试真题 真题 ' + whuts.map(w => (w.year || '2026 面试') + ' ' + w.title + ' ' + w.question).join(' ') : ''
     ];
     sec._blob = parts.join(' ').toLowerCase();
     return sec._blob;
@@ -472,6 +548,7 @@
     let matched = 0;
     chapters.forEach(ch => {
       const secs = ch.sections.filter(sec => {
+        if (activeFilter === 'whut' && !whutBySec.has(sec.id)) return false;
         if (activeFilter === 'ex' && !(sec.examples && sec.examples.length)) return false;
         if (activeFilter === 'lab' && !sec.labId) return false;
         if (activeFilter === 'base' && sec.tier !== '基础篇') return false;
@@ -486,7 +563,9 @@
       html += '<section class="cat-group"><h3>' + escHtml(ch.title) + ' <span class="pill">' + cDone + '/' + ch.sections.length + '</span></h3><div class="cat-grid">';
       secs.forEach(sec => {
         const doneDot = completed.includes(sec.id) ? '<span style="color:#16a34a;font-size:12px">✓</span>' : '';
-        const tags = (sec.examples && sec.examples.length ? '<span class="mini-tag mini-ex">例' + sec.examples.length + '</span>' : '')
+        const wCnt = (whutBySec.get(sec.id) || []).length;
+        const tags = (wCnt ? '<span class="mini-tag mini-whut">武理×' + wCnt + '</span>' : '')
+          + (sec.examples && sec.examples.length ? '<span class="mini-tag mini-ex">例' + sec.examples.length + '</span>' : '')
           + (sec.labId ? '<span class="mini-tag mini-lab">互动</span>' : '');
         html += '<button type="button" class="cat-item" data-jump="' + escHtml(sec.id) + '">'
           + '<div class="cat-item-top"><span class="cat-item-num">' + escHtml(sec.num) + '</span>' + doneDot + '<span>' + renderInline(sec.title) + '</span>' + tags + '</div>'
@@ -535,6 +614,113 @@
     $('labsDlg').showModal();
   }
 
+  /* ===== WHUT Real Exam Bank Modal ===== */
+  function getChapNumForItem(item) {
+    if (!item || !item.secId) return 0;
+    const sec = secMap.get(item.secId);
+    return sec && sec._chap ? sec._chap.num : 0;
+  }
+
+  function renderWhutChapMap() {
+    const mapEl = $('whutChapMap');
+    if (!whutData || !mapEl) return;
+    const counts = new Map();
+    [...whutWritten, ...whutIntPro].forEach(it => {
+      const n = getChapNumForItem(it);
+      if (n) counts.set(n, (counts.get(n) || 0) + 1);
+    });
+    const sorted = [...counts.entries()].sort((a, b) => a[0] - b[0]);
+    let html = '<span class="whut-map-label">章节分布：</span>'
+      + '<button type="button" class="whut-map-chip' + (activeWhutChap === 0 ? ' active' : '') + '" data-wchap="0">全部</button>';
+    sorted.forEach(([num, cnt]) => {
+      html += '<button type="button" class="whut-map-chip' + (activeWhutChap === num ? ' active' : '') + '" data-wchap="' + num + '">第' + num + '章(' + cnt + ')</button>';
+    });
+    mapEl.innerHTML = html;
+    mapEl.querySelectorAll('[data-wchap]').forEach(btn => {
+      btn.onclick = () => {
+        activeWhutChap = +btn.dataset.wchap;
+        renderWhutChapMap();
+        renderWhutModalBody();
+      };
+    });
+  }
+
+  function renderWhutModalBody() {
+    const body = $('whutDlgBody');
+    if (!whutData || !body) return;
+    $('whutTabs').querySelectorAll('[data-tab]').forEach(b => {
+      const on = b.dataset.tab === activeWhutTab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    const byChap = item => activeWhutChap === 0 || getChapNumForItem(item) === activeWhutChap;
+    let html = '';
+
+    if (activeWhutTab === '2026') {
+      const list = (whutData.written2026 || []).filter(byChap);
+      html = list.length
+        ? list.map(it => renderWhutCard(it, { inModal: true })).join('')
+        : '<p class="muted" style="padding:18px 4px;text-align:center">第 ' + activeWhutChap + ' 章暂无 2026 笔试回忆题，点上方「全部」查看全部题目。</p>';
+    } else if (activeWhutTab === 'past') {
+      const list = (whutData.writtenPast || []).filter(byChap);
+      html = list.length
+        ? list.map(it => renderWhutCard(it, { inModal: true })).join('')
+        : '<p class="muted" style="padding:18px 4px;text-align:center">第 ' + activeWhutChap + ' 章暂无往年经典笔试题，点上方「全部」查看全部题目。</p>';
+    } else {
+      const m = whutData.meta || {};
+      const iv = whutData.interview2026 || {};
+      const statsRows = (m.stats2026 || []).map(row =>
+        '<tr>' + row.map((cell, ci) =>
+          ci === 0 ? '<th scope="row">' + escHtml(cell) + '</th>'
+            : '<td data-label="' + escHtml(['招生专业/方向', '进复试', '实际录取', '复录比', '复试线', '最高/最低', '录取均分'][ci]) + '">' + escHtml(cell) + '</td>'
+        ).join('') + '</tr>'
+      ).join('');
+      html += '<div class="whut-meta-grid">'
+        + '<div class="whut-meta-card accent"><b class="card-ttl">计分规则与参考书目</b><div>' + renderInline(m.scoring || '') + '</div><div style="margin-top:6px"><strong>参考书：</strong>' + renderInline(m.book || '') + '</div></div>'
+        + '<div class="whut-meta-card"><b class="card-ttl">2027 拟招变化与面试范围</b><div>' + renderInline(m.changes2027 || '') + '</div><div style="margin-top:6px">' + renderInline(m.interviewScope || '') + '</div></div>'
+        + '</div>';
+      html += '<div class="table-wrapper" tabindex="0" role="region" aria-label="2026 武汉理工大学电气考研录取数据">'
+        + '<table class="data-table"><caption>2026 年武汉理工大学电气考研实际录取数据（普通计划）</caption>'
+        + '<thead><tr><th scope="col">招生专业 / 方向</th><th scope="col">进复试</th><th scope="col">实际录取</th><th scope="col">复录比</th><th scope="col">复试线</th><th scope="col">最高 / 最低分</th><th scope="col">录取均分</th></tr></thead>'
+        + '<tbody>' + statsRows + '</tbody></table></div>'
+        + '<p class="muted" style="margin:-4px 0 8px">' + renderInline(m.statsNote || '') + '</p>';
+      const proList = (iv.proQuestions || []).filter(byChap);
+      html += '<div class="whut-interview-block"><h3>专业课高频提问（' + escHtml(iv.date || '2026 面试') + '）</h3>'
+        + (proList.length ? proList.map(it => renderWhutCard(it, { inModal: true })).join('') : '<p class="muted">第 ' + activeWhutChap + ' 章无直接对应面试题，点上方「全部」查看全部 5 题。</p>')
+        + '</div>';
+      html += '<div class="whut-interview-block"><h3>英语面试真实问题（3 题）</h3><div class="whut-eng-list">'
+        + (iv.englishQuestions || []).map(e => '<div class="whut-eng-item"><strong class="eng-q">' + escHtml(e.q) + '</strong><div>' + renderInline(e.tip) + '</div></div>').join('')
+        + '</div></div>';
+      html += '<div class="whut-interview-block"><h3>综合 / 简历追问与底线提醒</h3><ul class="whut-points">'
+        + (iv.generalTips || []).map(t => '<li>' + renderInline(t) + '</li>').join('')
+        + '</ul></div>';
+    }
+
+    body.innerHTML = html;
+    body.querySelectorAll('[data-whut-sec]').forEach(btn => {
+      btn.onclick = () => {
+        const target = btn.dataset.whutSec;
+        $('whutDlg').close();
+        showSection(target);
+        setTimeout(() => {
+          const el = $('whutSection');
+          if (el && !el.hidden) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      };
+    });
+  }
+
+  function openWhutModal(initialTab) {
+    if (!whutData) return;
+    activeWhutTab = initialTab || '2026';
+    activeWhutChap = 0;
+    const total = (whutData.written2026 || []).length + (whutData.writtenPast || []).length + whutIntPro.length;
+    if ($('whutTotalPill')) $('whutTotalPill').textContent = total + ' 题全解';
+    renderWhutChapMap();
+    renderWhutModalBody();
+    $('whutDlg').showModal();
+  }
+
   /* ===== Light-dismiss fallback for <dialog closedby="any"> ===== */
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     const outside = (e, dlg) => {
@@ -549,6 +735,9 @@
   }
 
   /* ===== Bind Events ===== */
+  const whutChip = document.querySelector('#filterChips [data-filter="whut"]');
+  if (whutChip) whutChip.textContent = '武理真题 (' + whutBySec.size + '节)';
+
   function toggleDone() {
     if (!currentSec) return;
     const idx = completed.indexOf(currentSec.id);
@@ -580,6 +769,15 @@
   };
 
   $('brandHome').onclick = e => { e.preventDefault(); showSection('1.1'); };
+  $('openWhutBtn').onclick = () => openWhutModal('2026');
+  $('openWhutFromSec').onclick = () => openWhutModal('2026');
+  $('closeWhutDlg').onclick = () => $('whutDlg').close();
+  $('whutTabs').querySelectorAll('[data-tab]').forEach(btn => {
+    btn.onclick = () => {
+      activeWhutTab = btn.dataset.tab;
+      renderWhutModalBody();
+    };
+  });
   $('openLabsBtn').onclick = openLabsDirectory;
   $('closeLabsDlg').onclick = () => $('labsDlg').close();
 

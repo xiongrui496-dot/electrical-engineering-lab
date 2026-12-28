@@ -56,6 +56,7 @@
     </a>
     <nav id="trackNav" class="track-nav" aria-label="知识模块"></nav>
     <div class="header-actions">
+      <button type="button" id="openWhutBtn" class="btn-whut-nav">武理真题</button>
       <button type="button" id="openLabsBtn" class="btn-lab-nav">8 大仿真</button>
       <button type="button" id="openBook" class="btn-catalog">☰ 全书目录</button>
     </div>
@@ -73,6 +74,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow" id="secEyebrow"></span>
         <span class="tier-badge" id="secTier"></span>
+        <span class="badge-whut" id="secWhutBadge" hidden></span>
         <span class="badge-ex" id="secExBadge" hidden></span>
         <span class="badge-lab" id="secLabBadge" hidden>含互动仿真</span>
       </div>
@@ -95,6 +97,17 @@
       <span class="red-pill">考研高频</span>
     </div>
     <ul id="redSummaryList" class="red-summary-list"></ul>
+  </section>
+
+  <section id="whutSection" class="panel whut-panel" aria-labelledby="whutHeading" hidden>
+    <div class="panel-head">
+      <h2 id="whutHeading">本节命中的武理复试真题</h2>
+      <div class="panel-head-actions">
+        <span class="red-pill" id="whutSecCount"></span>
+        <button type="button" id="openWhutFromSec" class="btn-subtle">查看全部武理真题 →</button>
+      </div>
+    </div>
+    <div id="whutSecList" class="whut-list"></div>
   </section>
 
   <section id="labSection" class="panel lab-panel" aria-labelledby="labHeading" hidden>
@@ -179,9 +192,10 @@
       <button type="button" id="closeBook" class="end">关闭 ×</button>
     </div>
     <div class="prog-bar" aria-hidden="true"><span id="progFill"></span></div>
-    <input id="searchInput" type="search" placeholder="搜索章节、红标重点、公式、例题，如 标幺制、费兰蒂、消弧线圈、面积定则、三段式">
+    <input id="searchInput" type="search" placeholder="搜索章节、武理真题、例5-5、双母线、AVR、标幺制、消弧线圈">
     <div class="filter-chips" id="filterChips" role="group" aria-label="目录筛选">
       <button type="button" data-filter="all" class="chip active">全部 (81)</button>
+      <button type="button" data-filter="whut" class="chip chip-whut">武理真题</button>
       <button type="button" data-filter="ex" class="chip">含计算例题</button>
       <button type="button" data-filter="lab" class="chip">含互动仿真</button>
       <button type="button" data-filter="base" class="chip">基础篇</button>
@@ -201,6 +215,23 @@
     <p class="dlg-desc">点击任意实验台，直接跳转到对应章节并展开实时仿真面板：</p>
   </div>
   <div id="labsDirGrid" class="labs-dir-grid"></div>
+</dialog>
+
+<dialog id="whutDlg" class="modal-wide" closedby="any" aria-labelledby="whutDlgTitle">
+  <div class="dlg-sticky">
+    <div class="dlg-head">
+      <h2 id="whutDlgTitle">武汉理工大学 · 电气复试真题总库</h2>
+      <span class="red-pill" id="whutTotalPill">22 题全解</span>
+      <button type="button" id="closeWhutDlg" class="end">关闭 ×</button>
+    </div>
+    <div id="whutChapMap" class="whut-chap-map" aria-label="真题章节分布筛选"></div>
+    <div id="whutTabs" class="whut-tabs" role="tablist" aria-label="武理真题分类">
+      <button type="button" role="tab" data-tab="2026" class="active" aria-selected="true">2026 笔试真题 (10)</button>
+      <button type="button" role="tab" data-tab="past" aria-selected="false">往年经典笔试 (7)</button>
+      <button type="button" role="tab" data-tab="interview" aria-selected="false">2026 面试实录与考情</button>
+    </div>
+  </div>
+  <div id="whutDlgBody" class="whut-list"></div>
 </dialog>
 
 <dialog id="backupDlg" class="modal-mid" closedby="any" aria-labelledby="backupTitle">
@@ -251,6 +282,7 @@
 <script src="data/ch06.js"></script>
 <script src="data/ch07-08.js"></script>
 <script src="data/ch09-11.js"></script>
+<script src="data/whut-exams.js"></script>
 <script src="labs.js"></script>
 <script src="app.js"></script>
 </body>
