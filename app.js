@@ -443,7 +443,13 @@
     }
 
     // Detailed Knowledge Blocks
-    $('knowledgeBlocks').innerHTML = (sec.blocks || []).map(b => {
+    const secFig = window.EE_SECTION_SVGS && window.EE_SECTION_SVGS[sec.id];
+    const secFigHtml = secFig
+      ? '<figure class="kp-figure">' + secFig.svg
+        + (secFig.caption ? '<figcaption class="fig-cap">' + renderInline(secFig.caption) + '</figcaption>' : '')
+        + '</figure>'
+      : '';
+    $('knowledgeBlocks').innerHTML = secFigHtml + (sec.blocks || []).map(b => {
       let html = '<article class="kp-block">';
       if (b.heading) html += '<h3>' + renderInline(b.heading) + '</h3>';
       (b.paragraphs || []).forEach(p => { html += '<p>' + renderInline(p) + '</p>'; });
@@ -473,6 +479,20 @@
       $('exampleSection').hidden = false;
       $('exampleCount').textContent = '共 ' + exCnt + ' 道精解例题';
       $('exampleList').innerHTML = sec.examples.map(ex => {
+        const extFig = window.EE_EXAMPLE_SVGS && window.EE_EXAMPLE_SVGS[ex.id];
+        const svgStr = ex.svg || (extFig && extFig.svg) || '';
+        const capStr = (extFig && extFig.caption) || (window.EE_EXAMPLE_CAPTIONS && window.EE_EXAMPLE_CAPTIONS[ex.id]) || '';
+        const probFigHtml = svgStr
+          ? '<figure class="ex-svg">' + svgStr
+            + (capStr ? '<figcaption class="fig-cap">' + renderInline(capStr) + '</figcaption>' : '')
+            + '</figure>'
+          : '';
+        const solFig = window.EE_SOLUTION_SVGS && window.EE_SOLUTION_SVGS[ex.id];
+        const solFigHtml = solFig
+          ? '<figure class="ex-svg ex-sol-svg">' + solFig.svg
+            + (solFig.caption ? '<figcaption class="fig-cap">' + renderInline(solFig.caption) + '</figcaption>' : '')
+            + '</figure>'
+          : '';
         const stepsHtml = (ex.steps || []).map(st =>
           '<div class="ex-step">'
           + '<div class="ex-step-title">' + renderInline(st.title) + '</div>'
@@ -484,11 +504,11 @@
           + '<div class="ex-head"><h3>' + renderInline(ex.title) + '</h3>'
           + (ex.tag ? '<span class="ex-tag">' + escHtml(ex.tag) + '</span>' : '') + '</div>'
           + '<div class="ex-problem">' + renderInline(ex.problem) + '</div>'
-          + (ex.svg ? '<div class="ex-svg">' + ex.svg + '</div>' : '')
+          + probFigHtml
           + (ex.hint ? '<div class="ex-hint"><strong>解题思路：</strong>' + renderInline(ex.hint) + '</div>' : '')
           + '<details class="ex-details" open>'
           + '<summary>查看分步计算与解析（可点击折叠自测）</summary>'
-          + '<div class="ex-sol-body">' + stepsHtml
+          + '<div class="ex-sol-body">' + stepsHtml + solFigHtml
           + (ex.answer ? '<div class="ex-answer"><strong>最终答案：</strong>' + renderInline(ex.answer) + '</div>' : '')
           + (ex.trap ? '<div class="ex-trap">' + renderInline(ex.trap) + '</div>' : '')
           + '</div></details></article>';

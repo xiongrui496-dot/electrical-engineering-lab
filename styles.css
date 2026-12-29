@@ -560,16 +560,40 @@ body.focus-red .hl-key .katex { color: var(--red); }
   line-height: 1.8;
   color: var(--ink);
 }
-.ex-svg {
-  margin: 10px auto 4px;
-  padding: 10px;
+.ex-svg, .kp-figure {
+  margin: 10px 0 4px;
+  padding: 12px 12px 8px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 8px;
   text-align: center;
   overflow-x: auto;
 }
-.ex-svg svg { max-width: 100%; height: auto; display: inline-block; max-height: 230px; }
+.ex-sol-svg {
+  margin: 12px 0;
+  background: #fcfdff;
+}
+.kp-figure {
+  margin: 0 0 14px;
+}
+.ex-svg svg, .kp-figure svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  max-height: 270px;
+}
+.kp-figure svg { max-height: 360px; }
+.ex-svg svg text, .kp-figure svg text {
+  font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.fig-cap {
+  margin-top: 7px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: center;
+}
 .ex-hint {
   margin-top: 9px;
   padding: 8px 12px;
