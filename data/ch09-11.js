@@ -69,7 +69,7 @@ window.EE_CHAPTERS.push(
             name: '隐极机与凸极机电磁功率特性方程',
             tex: 'P_{\\text{隐}} = \\frac{E_q\\,U}{X_{d\\Sigma}}\\sin\\delta, \\qquad P_{\\text{凸}} = \\frac{E_q\\,U}{X_{d\\Sigma}}\\sin\\delta + \\frac{U^2}{2}\\frac{X_{d\\Sigma} - X_{q\\Sigma}}{X_{d\\Sigma}\\,X_{q\\Sigma}}\\sin 2\\delta',
             vars: '式中：$X_{d\\Sigma} = X_d + X_{\\mathrm{ext}}$，$X_{q\\Sigma} = X_q + X_{\\mathrm{ext}}$；凸极机总有 $X_d > X_q$，故附加磁阻项系数为**正**！',
-            note: '==高频坑点==：计及变压器与长输电线电抗 $X_{\\mathrm{ext}}$ 后，磁阻功率占比会明显变小；但在机端附近，凸极机 $\\delta_{\\max}$ 显著**小于 $90^\\circ$**！',
+            note: '**高频坑点**：计及变压器与长输电线电抗 $X_{\\mathrm{ext}}$ 后，磁阻功率占比会明显变小；但在机端附近，凸极机 $\\delta_{\\max}$ 显著**小于 $90^\\circ$**！',
             wide: true
           }
         ],
@@ -102,7 +102,7 @@ window.EE_CHAPTERS.push(
             name: '静态稳定实用判据与储备系数',
             tex: '\\frac{\\mathrm{d}P_e}{\\mathrm{d}\\delta} > 0, \\qquad K_p = \\frac{P_{\\max} - P_0}{P_0} \\times 100\\%',
             vars: '式中：$P_0$ 为当前稳态输送有功功率；$P_{\\max}$ 为当前功角特性曲线的峰值功率。',
-            note: '==必记推论==：当 $P_0$ 达到 $P_{\\max}$（$\\delta_0 = 90^\\circ$）时 $K_p = 0$，哪怕一阵微风（$0.001$ 负荷扰动）都会立刻引发失步！'
+            note: '**必记推论**：当 $P_0$ 达到 $P_{\\max}$（$\\delta_0 = 90^\\circ$）时 $K_p = 0$，哪怕一阵微风（$0.001$ 负荷扰动）都会立刻引发失步！'
           }
         ],
         blocks: [
@@ -129,7 +129,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 3：计算静态稳定储备系数 $K_p$', math: 'K_p = \\frac{1.5625 - 1.20}{1.20}\\times 100\\% = 30.2\\% \\ge 20\\% \\quad (\\text{满足题设要求！})' }
             ],
             answer: '功率极限 **$1.5625$ p.u.** 正常运行取上升段的 **$50.17^\\circ$**，同步功率系数为正，静态稳定，储备系数 **$30.2\\%$**，满足题设要求。另一解 $129.83^\\circ$ 位于下降段，静态不稳定。',
-            trap: '==易错红线==：求 $K_p$ 时分母是**当前功率 $P_0$**，不是功率极限 $P_{\\max}$！'
+            trap: '**易错红线**：求 $K_p$ 时分母是**当前功率 $P_0$**，不是功率极限 $P_{\\max}$！'
           }
         ],
         pitfalls: [
@@ -154,7 +154,7 @@ window.EE_CHAPTERS.push(
             name: '加速面积 $S_{\\mathrm{acc}}$ 与最大减速面积 $S_{\\mathrm{dec,max}}$ 积分公式',
             tex: 'S_{\\mathrm{acc}} = \\int_{\\delta_0}^{\\delta_c} (P_m - P_{II})\\,\\mathrm{d}\\delta, \\qquad S_{\\mathrm{dec,max}} = \\int_{\\delta_c}^{\\delta_h} (P_{III} - P_m)\\,\\mathrm{d}\\delta',
             vars: '式中：$\\delta_0 = \\arcsin(P_m/P_{I\\max})$ 为故障前初始功角；$\\delta_c$ 为故障切除角；$\\delta_h = \\pi - \\arcsin(P_m/P_{III\\max})$ 为故障后曲线右交点（不稳定平衡点，**必须用弧度制代入积分！**）。',
-            note: '==高频坑点==：计算矩形面积 $P_m(\\delta_c - \\delta_0)$ 时，**$(\\delta_c - \\delta_0)$ 必须化成弧度（$\\text{rad}$）**！用角度算会错 57.3 倍！',
+            note: '**高频坑点**：计算矩形面积 $P_m(\\delta_c - \\delta_0)$ 时，**$(\\delta_c - \\delta_0)$ 必须化成弧度（$\\text{rad}$）**！用角度算会错 57.3 倍！',
             wide: true
           }
         ],
@@ -229,7 +229,7 @@ window.EE_CHAPTERS.push(
             name: '极限切除角 $\\delta_{\\mathrm{cr}}$ 解析公式',
             tex: '\\cos\\delta_{\\mathrm{cr}} = \\frac{P_m(\\delta_h - \\delta_0) + P_{III\\max}\\cos\\delta_h - P_{II\\max}\\cos\\delta_0}{P_{III\\max} - P_{II\\max}}',
             vars: '式中：$\\delta_0, \\delta_h$ 必须使用**弧度制（$\\text{rad}$）**！注意极端情况三相金属性短路在机端时 $P_{II\\max} = 0$，公式自动简化！',
-            note: '==验算妙招==：把算出的 $\\delta_{\\mathrm{cr}}$ 代入上一节 $S_{\\mathrm{acc}}$ 与 $S_{\\mathrm{dec,max}}$，两者必须**严格小数点后三位相等**！',
+            note: '**验算妙招**：把算出的 $\\delta_{\\mathrm{cr}}$ 代入上一节 $S_{\\mathrm{acc}}$ 与 $S_{\\mathrm{dec,max}}$，两者必须**严格小数点后三位相等**！',
             wide: true
           }
         ],
@@ -277,7 +277,7 @@ window.EE_CHAPTERS.push(
             name: '转子运动方程与分段计算法首步',
             tex: '\\frac{T_J}{18000}\\frac{\\mathrm{d}^2\\delta}{\\mathrm{d}t^2} = \\Delta P_*, \\qquad \\Delta\\delta_1 = \\frac{18000}{T_J}\\cdot\\frac{\\Delta P_{*(0_+)}}{2}\\,(\\Delta t)^2',
             vars: '式中：$T_J$ 为发电机组惯性时间常数（$\\text{s}$，汽轮机常见 $6\\sim 10\\text{ s}$）；$\\Delta t$ 为步长（常取 $0.05\\text{ s}$）；算得 $\\Delta\\delta_1$ 为**电角度（$^\\circ$）**！',
-            note: '==高频坑点==：注意教材里有时写作 $H$（惯性常数），关系为 **$T_J = 2H$**！千万看清题干给的是 $T_J$ 还是 $H$！'
+            note: '**高频坑点**：注意教材里有时写作 $H$（惯性常数），关系为 **$T_J = 2H$**！千万看清题干给的是 $T_J$ 还是 $H$！'
           }
         ],
         blocks: [
@@ -391,7 +391,7 @@ window.EE_CHAPTERS.push(
           }
         ],
         pitfalls: [
-          '==高频陷阱==：做整定计算时，过流 III 段躲过外部故障后电动机自启动，分母必须**除以返回系数 $K_{\\mathrm{re}} = 0.85$**（因为 $K_{\\mathrm{re}} < 1$，除完定值才会**变大**，确保顺利可靠返回！）。'
+          '**高频陷阱**：做整定计算时，过流 III 段躲过外部故障后电动机自启动，分母必须**除以返回系数 $K_{\\mathrm{re}} = 0.85$**（因为 $K_{\\mathrm{re}} < 1$，除完定值才会**变大**，确保顺利可靠返回！）。'
         ],
         checks: [
           { q: '为什么过电流继电器的返回系数越接近 1 越好？', a: '因为 $K_{\\mathrm{re}}$ 越接近 $1$，III 段整定电流 $I_{\\mathrm{set}}^{III} = K_{\\mathrm{rel}}K_{\\mathrm{ss}} I_{L.\\max}/K_{\\mathrm{re}}$ 就越小，保护的**远后备灵敏度越高**！' }
@@ -486,7 +486,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 2：出口三相金属性短路检验', content: '三相金属性短路使三相故障点电位相等，即 $\\dot U_{AB}=\\dot U_{BC}=\\dot U_{CA}=0$。这并不要求短路点同时接地。仅使用当前线电压的方向元件失去极化量，形成电压死区。' }
             ],
             answer: '90° 接线使出口两相短路的故障相元件仍有极化电压。出口三相金属性短路时三个线电压都为零，需结合记忆极化等措施，注意记忆电压的有效时间。',
-            trap: '==易错红线==：千万别把 A 相方向元件配成 $\\dot{U}_{AB}$——那是错的！必须是跨相配 **$\\dot{U}_{BC}$**！'
+            trap: '**易错红线**：千万别把 A 相方向元件配成 $\\dot{U}_{AB}$——那是错的！必须是跨相配 **$\\dot{U}_{BC}$**！'
           }
         ],
         pitfalls: [
@@ -637,7 +637,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 4：故障排除与复归', content: '只有合闸命令实际消失，电压线圈才失电复归。若触点粘连，仅松开手柄不能保证回路复归。' }
             ],
             answer: '在题设防跳接线中，跳闸电流启动 TBJ，持续的合闸命令使电压线圈自保持，串入合闸支路的常闭触点断开，从而阻止同一命令引起反复合闸。',
-            trap: '==易错红线==：为什么 **$\\mathrm{TBJ}$ 的电压线圈必须接在合闸回路之后**而不是一直挂在直流母线上？就是为了只有在“**合闸命令卡死未撤除**”期间才自保持；一旦合闸脉冲撤除，TBJ 必须自动复归！'
+            trap: '**易错红线**：为什么 **$\\mathrm{TBJ}$ 的电压线圈必须接在合闸回路之后**而不是一直挂在直流母线上？就是为了只有在“**合闸命令卡死未撤除**”期间才自保持；一旦合闸脉冲撤除，TBJ 必须自动复归！'
           },
           {
             id: 'ex-11-2',

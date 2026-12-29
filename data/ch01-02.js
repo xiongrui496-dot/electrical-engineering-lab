@@ -50,7 +50,7 @@ window.EE_CHAPTERS.push(
           }
         ],
         pitfalls: [
-          '==易错红线==：判断题常偷换概念说“电力网由发电机、输电线路、变电站和负荷组成”，答案是**错**！那是电力系统。',
+          '**易错红线**：判断题常偷换概念说“电力网由发电机、输电线路、变电站和负荷组成”，答案是**错**！那是电力系统。',
           '看到题干写“某 $110\\text{ kV}$ 线路”，记住 $110\\text{ kV}$ 一定是**线电压有效值**，相电压为 $110/\\sqrt{3} \\approx 63.5\\text{ kV}$。'
         ],
         checks: [
@@ -128,7 +128,7 @@ window.EE_CHAPTERS.push(
             name: '电压偏差百分数',
             tex: '\\Delta U\\% = \\frac{U - U_N}{U_N} \\times 100\\%',
             vars: '式中：$U$ 为实测运行电压（$\\text{kV}$ 或 $\\text{V}$）；$U_N$ 为系统标称/额定电压。',
-            note: '==注意正负号==：低于额定值为负偏差，高于额定值为正偏差。'
+            note: '**注意正负号**：低于额定值为负偏差，高于额定值为正偏差。'
           },
           {
             name: '频率偏差',
@@ -176,7 +176,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 4：计算电压总谐波畸变率 THD', math: '\\mathrm{THD}_u = \\frac{\\sqrt{0.20^2 + 0.14^2}}{5.77}\\times 100\\% = \\frac{\\sqrt{0.0596}}{5.77}\\times 100\\% = \\frac{0.2441}{5.77}\\times 100\\% \\approx 4.23\\%' }
             ],
             answer: '低电压时刻电压偏差 **$-8.0\\%$（不合格）**，高电压时刻 **$+6.0\\%$（合格）**；频率偏差 **$-0.25\\text{ Hz}$（不合格）**；$10\\text{ kV}$ 节点 $\\mathrm{THD}_u = \\mathbf{4.23\\%}$（超过 $4.0\\%$ 限值，**不合格**）。',
-            trap: '==易错红线==：若该题改为**单相 $220\\text{ V}$** 用户，下限是 **$-10\\%$** 而不是 $-7\\%$！且计算 $\\mathrm{THD}_u$ 时分母是基波 $U_1$，切勿先加上谐波平方。'
+            trap: '**易错红线**：若该题改为**单相 $220\\text{ V}$** 用户，下限是 **$-10\\%$** 而不是 $-7\\%$！且计算 $\\mathrm{THD}_u$ 时分母是基波 $U_1$，切勿先加上谐波平方。'
           }
         ],
         pitfalls: [
@@ -202,7 +202,7 @@ window.EE_CHAPTERS.push(
             name: '四大元件额定电压记忆公式',
             tex: 'U_{GN} = 1.05\\,U_N, \\qquad U_{T1} = \\begin{cases} 1.05\\,U_N & \\text{直连发电机}\\\\ U_N & \\text{接输电线路} \\end{cases}, \\qquad U_{T2} = \\begin{cases} 1.10\\,U_N & \\text{一般送远端线路}\\\\ 1.05\\,U_N & \\text{短线/直供母线} \\end{cases}',
             vars: '式中：$U_N$ 为所连接电网的标称电压等级（$\\text{kV}$）。',
-            note: '==核心逻辑==：沿潮流方向考虑内部压降 $5\\%$（发电机内阻、变压器空载→满载压降）和线路压降 $5\\%$，确保线路末端用电设备得到额定电压！',
+            note: '**核心逻辑**：沿潮流方向考虑内部压降 $5\\%$（发电机内阻、变压器空载→满载压降）和线路压降 $5\\%$，确保线路末端用电设备得到额定电压！',
             wide: true
           }
         ],
@@ -260,7 +260,7 @@ window.EE_CHAPTERS.push(
               }
             ],
             answer: 'G：**$10.5\\text{ kV}$**；$T_1$：**$10.5 / 242\\text{ kV}$**；$T_2$：**$220 / 38.5\\text{ kV}$**；$T_3$：**$35 / 11\\text{ kV}$**（若直供近端负荷则二次侧选 $10.5\\text{ kV}$）；M：**$10\\text{ kV}$**。',
-            trap: '==易错红线==：升压变 $T_1$ 的低压侧**绝对不能写成 $10\\text{ kV}$**，必须与直连发电机一致写 **$10.5\\text{ kV}$**！也切勿把降压变 $T_2$ 高压侧写成 $242\\text{ kV}$！'
+            trap: '**易错红线**：升压变 $T_1$ 的低压侧**绝对不能写成 $10\\text{ kV}$**，必须与直连发电机一致写 **$10.5\\text{ kV}$**！也切勿把降压变 $T_2$ 高压侧写成 $242\\text{ kV}$！'
           }
         ],
         pitfalls: [
@@ -315,7 +315,7 @@ window.EE_CHAPTERS.push(
             name: '分接头变比与二次空载电压',
             tex: 'U_{20} = U_1 \\cdot \\frac{U_{2N}}{U_{1t}}, \\qquad U_2 = U_{20} - \\Delta U_T',
             vars: '式中：$U_{1t}$ 为选定的高压侧分接头电压（如 $+2.5\\%$ 档为 $1.025\\,U_{1N}$）；$\\Delta U_T$ 为变压器内部电压损耗。',
-            note: '==关键规律==：高压侧分接头**往下调**（$U_{1t}$ 变小，如 $-5\\%$ 档）→ 二次电压 $U_2$ **升高**！记住口诀“**低抽升压，高抽降压**”。'
+            note: '**关键规律**：高压侧分接头**往下调**（$U_{1t}$ 变小，如 $-5\\%$ 档）→ 二次电压 $U_2$ **升高**！记住口诀“**低抽升压，高抽降压**”。'
           }
         ],
         blocks: [
@@ -352,7 +352,7 @@ window.EE_CHAPTERS.push(
               }
             ],
             answer: '应选用 **$-5\\%$ 档（$104.5\\text{ kV}$）**，此时低压母线实际电压为 **$10.25\\text{ kV}$**（相对于 $10\\text{ kV}$ 偏差 $+2.5\\%$，满足 $\\pm 7\\%$ 要求）。',
-            trap: '==易错红线==：看到高压电压偏低（$106 < 110$），很多同学误选 $+5\\%$ 档！记住公式里 $U_{1t}$ 在**分母**，想让低压升上去必须把高压分接头**往低选（$-5\\%$ 档）**！'
+            trap: '**易错红线**：看到高压电压偏低（$106 < 110$），很多同学误选 $+5\\%$ 档！记住公式里 $U_{1t}$ 在**分母**，想让低压升上去必须把高压分接头**往低选（$-5\\%$ 档）**！'
           }
         ],
         pitfalls: [
@@ -425,7 +425,7 @@ window.EE_CHAPTERS.push(
           }
         ],
         pitfalls: [
-          '==易错红线==：不要把**电力（电能）、汽油、氢气**误归为一次能源，它们都需要加工转换，均属于**二次能源**！'
+          '**易错红线**：不要把**电力（电能）、汽油、氢气**误归为一次能源，它们都需要加工转换，均属于**二次能源**！'
         ],
         checks: [
           { q: '为什么我国特高压输电发展规模全球领先？', a: '因为一次能源基地（西北煤风光、西南水电）与东部负荷中心相距 $1000\\sim 3000\\text{ km}$，客观要求超大容量、超远距离、低损耗跨区输电。' }
@@ -478,7 +478,7 @@ window.EE_CHAPTERS.push(
             name: '交直流经济等价距离',
             tex: 'C_{\\mathrm{AC}}(L) = A_{\\mathrm{AC}} + k_{\\mathrm{AC}} L, \\quad C_{\\mathrm{DC}}(L) = A_{\\mathrm{DC}} + k_{\\mathrm{DC}} L \\implies L_{\\mathrm{eq}} = \\frac{A_{\\mathrm{DC}} - A_{\\mathrm{AC}}}{k_{\\mathrm{AC}} - k_{\\mathrm{DC}}}',
             vars: '式中：$A_{\\mathrm{AC}}, A_{\\mathrm{DC}}$ 为两端站固定投资（换流站远高于变电站）；$k_{\\mathrm{AC}}, k_{\\mathrm{DC}}$ 为单位长度线路造价（直流仅 2 根导线，比交流 3 根更省）。',
-            note: '==记忆要点==：远距离架空线、海底电缆、**异步联网**优先选直流；多端组网、城市环网与灵活升降压优先选交流。'
+            note: '**记忆要点**：远距离架空线、海底电缆、**异步联网**优先选直流；多端组网、城市环网与灵活升降压优先选交流。'
           }
         ],
         blocks: [
@@ -560,7 +560,7 @@ window.EE_CHAPTERS.push(
             name: '日/年负荷曲线核心指标',
             tex: 'P_{\\mathrm{av}} = \\frac{W}{T}, \\qquad k_m = \\frac{P_{\\mathrm{av}}}{P_{\\max}}, \\qquad \\alpha = \\frac{P_{\\min}}{P_{\\max}}, \\qquad T_{\\max} = \\frac{W_{\\text{year}}}{P_{\\max}} = 8760\\,k_{m,\\text{year}}',
             vars: '式中：$W$ 为周期总用电量（$\\text{MW}\\cdot\\text{h}$）；$T$ 为周期小时数（日为 $24\\text{ h}$，年为 $8760\\text{ h}$）；$P_{\\max}, P_{\\min}$ 为最大/最小负荷。',
-            note: '==必考概念==：$T_{\\max}$ 表示假设负荷全年**一直保持在 $P_{\\max}$** 运行时，发出全年同样总电量 $W_{\\text{year}}$ 所需的等效小时数。',
+            note: '**必考概念**：$T_{\\max}$ 表示假设负荷全年**一直保持在 $P_{\\max}$** 运行时，发出全年同样总电量 $W_{\\text{year}}$ 所需的等效小时数。',
             wide: true
           }
         ],
@@ -610,7 +610,7 @@ window.EE_CHAPTERS.push(
             name: '波阻抗与自然功率',
             tex: 'Z_c = \\sqrt{\\frac{L_0}{C_0}}, \\qquad P_{\\mathrm{SIL}} = \\frac{U_N^2}{Z_c}',
             vars: '式中：$L_0$ 为单位长度电感（$\\text{H/km}$）；$C_0$ 为单位长度电容（$\\text{F/km}$）；$U_N$ 为额定线电压（$\\text{kV}$），算得 $P_{\\mathrm{SIL}}$ 单位为 **$\\text{MW}$**。',
-            note: '==高频结论==：$P > P_{\\mathrm{SIL}}$ 时线路**呈感性**（吃无功，末端电压降低）；$P < P_{\\mathrm{SIL}}$ 时线路**呈容性**（发无功，末端电压升高，空载即费兰蒂效应）！'
+            note: '**高频结论**：$P > P_{\\mathrm{SIL}}$ 时线路**呈感性**（吃无功，末端电压降低）；$P < P_{\\mathrm{SIL}}$ 时线路**呈容性**（发无功，末端电压升高，空载即费兰蒂效应）！'
           }
         ],
         blocks: [
@@ -640,7 +640,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 2：计算自然功率 $P_{\\mathrm{SIL}}$', math: 'P_{\\mathrm{SIL}} = \\frac{U_N^2}{Z_c} = \\frac{500^2}{268.33} = \\frac{250000}{268.33} \\approx 931.7\\text{ MW}' }
             ],
             answer: '波阻抗 $Z_c \\approx \\mathbf{268.33\\ \\Omega}$，自然功率 $P_{\\mathrm{SIL}} \\approx \\mathbf{931.7\\text{ MW}}$。',
-            trap: '==易错红线==：自然功率公式 $U_N^2/Z_c$ 直接带入**线电压（kV）**得到的就是**三相总自然功率（MW）**，不要误再乘以 $\\sqrt{3}$ 或 $3$！'
+            trap: '**易错红线**：自然功率公式 $U_N^2/Z_c$ 直接带入**线电压（kV）**得到的就是**三相总自然功率（MW）**，不要误再乘以 $\\sqrt{3}$ 或 $3$！'
           }
         ],
         pitfalls: [
@@ -664,7 +664,7 @@ window.EE_CHAPTERS.push(
             name: '需要系数法计算负荷',
             tex: 'P_c = K_\\Sigma \\sum_i K_{di} P_{ei}, \\quad Q_c = K_\\Sigma \\sum_i K_{di} P_{ei} \\tan\\varphi_i, \\quad S_c = \\sqrt{P_c^2 + Q_c^2}, \\quad I_c = \\frac{S_c}{\\sqrt{3}U_N}',
             vars: '式中：$P_{ei}$ 为第 $i$ 组设备额定容量之和（$\\text{kW}$）；$K_{di}$ 为需要系数；$\\tan\\varphi_i$ 由功率因数 $\\cos\\varphi_i$ 算出；$K_\\Sigma$ 为同时系数。',
-            note: '==铁律==：总视在功率 $S_c$ **必须由 $\\sqrt{P_c^2 + Q_c^2}$ 计算**，严禁把各组 $S_{ci}$ 直接代数相加！',
+            note: '**铁律**：总视在功率 $S_c$ **必须由 $\\sqrt{P_c^2 + Q_c^2}$ 计算**，严禁把各组 $S_{ci}$ 直接代数相加！',
             wide: true
           }
         ],
@@ -690,7 +690,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 3：视在功率、计算电流与总功率因数', math: 'S_c = \\sqrt{124.2^2 + 97.74^2} \\approx 158.05\\text{ kVA}, \\quad I_c = \\frac{158.05}{\\sqrt{3}\\times 0.38} \\approx 240.13\\text{ A}, \\quad \\cos\\varphi = \\frac{124.2}{158.05} \\approx 0.786' }
             ],
             answer: '$P_c = \\mathbf{124.2\\text{ kW}}$，$Q_c = \\mathbf{97.74\\text{ kvar}}$，$S_c = \\mathbf{158.05\\text{ kVA}}$，$I_c = \\mathbf{240.13\\text{ A}}$，总功率因数 $\\mathbf{0.786}$。',
-            trap: '==易错红线==：求 $I_c$ 时电压必须与 $S_c$（kVA）单位配套用 **$\\text{kV}$**（$380\\text{ V} = 0.38\\text{ kV}$），否则结果会差 1000 倍！'
+            trap: '**易错红线**：求 $I_c$ 时电压必须与 $S_c$（kVA）单位配套用 **$\\text{kV}$**（$380\\text{ V} = 0.38\\text{ kV}$），否则结果会差 1000 倍！'
           }
         ],
         pitfalls: [
@@ -714,7 +714,7 @@ window.EE_CHAPTERS.push(
             name: 'ZIP 静态负荷多项式模型',
             tex: 'P = P_0\\left[a_p\\left(\\frac{U}{U_0}\\right)^2 + b_p\\left(\\frac{U}{U_0}\\right) + c_p\\right], \\qquad a_p + b_p + c_p = 1',
             vars: '式中：$a_p$ 为恒阻抗占比；$b_p$ 为恒电流占比；$c_p$ 为恒功率占比。',
-            note: '==考点==：在额定电压 $U_0$ 处，电压敏感度系数 $\\dfrac{\\mathrm{d}(P/P_0)}{\\mathrm{d}(U/U_0)}\\Big|_{U_0} = 2a_p + b_p$。'
+            note: '**考点**：在额定电压 $U_0$ 处，电压敏感度系数 $\\dfrac{\\mathrm{d}(P/P_0)}{\\mathrm{d}(U/U_0)}\\Big|_{U_0} = 2a_p + b_p$。'
           }
         ],
         blocks: [
@@ -739,7 +739,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 2：计算额定电压处斜率 $k_{PU}$', math: 'k_{PU} = 2a_p + b_p = 2\\times 0.3 + 0.4 = 1.0' }
             ],
             answer: '电压跌至 $0.9\\,U_0$ 时有功变为 **$0.903\\,P_0$**（下降 **$9.7\\%$**）；额定点电压敏感度系数 **$k_{PU} = 1.0$**。',
-            trap: '==易错红线==：ZIP 系数必须满足归一化 **$a_p + b_p + c_p = 1$**；若题目没给恒功率系数，需用 $1 - a_p - b_p$ 补齐。'
+            trap: '**易错红线**：ZIP 系数必须满足归一化 **$a_p + b_p + c_p = 1$**；若题目没给恒功率系数，需用 $1 - a_p - b_p$ 补齐。'
           }
         ],
         pitfalls: [

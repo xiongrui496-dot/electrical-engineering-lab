@@ -174,8 +174,8 @@
       i = end + 1;
     }
     return escHtml(raw)
-      .replace(/==([\s\S]+?)==/g, '<mark class="hl-red-box">$1</mark>')
-      .replace(/\*\*([\s\S]+?)\*\*/g, '<strong class="hl-red">$1</strong>')
+      .replace(/==([\s\S]+?)==/g, '<mark class="hl-key">$1</mark>')
+      .replace(/\*\*([\s\S]+?)\*\*/g, '<strong class="hl-bold">$1</strong>')
       .replace(/\u0000M(\d+)\u0000/g, (_, idx) => tokens[+idx]);
   }
 
@@ -270,9 +270,9 @@
         + (completed.includes(sec.id) ? ' done' : '')
         + (sec.id === activeSec.id ? ' active' : '');
       let tags = '';
-      if (whutBySec.has(sec.id)) tags += '<span class="mini-tag mini-whut" title="命中武理复试真题">武理</span>';
+      if (whutBySec.has(sec.id)) tags += '<span class="mini-tag mini-whut" title="命中武理复试真题">真题</span>';
       if (sec.examples && sec.examples.length) tags += '<span class="mini-tag mini-ex" title="含' + sec.examples.length + '道例题">例' + sec.examples.length + '</span>';
-      if (sec.labId) tags += '<span class="mini-tag mini-lab" title="含互动仿真">互</span>';
+      if (sec.labId) tags += '<span class="mini-tag mini-lab" title="含互动仿真">仿真</span>';
       btn.innerHTML = '<span>' + escHtml(sec.num) + ' ' + renderInline(sec.title) + '</span>' + tags;
       btn.onclick = () => showSection(sec.id);
       el.appendChild(btn);
@@ -752,7 +752,7 @@
     const active = !document.body.classList.contains('focus-red');
     document.body.classList.toggle('focus-red', active);
     $('focusRedBtn').setAttribute('aria-pressed', String(active));
-    $('focusRedBtn').textContent = active ? '退出红标速览' : '重点标红速览';
+    $('focusRedBtn').textContent = active ? '退出只看重点' : '只看红标重点';
   };
   $('toggleAllExBtn').onclick = toggleAllExamples;
   $('toggleAllExInner').onclick = toggleAllExamples;

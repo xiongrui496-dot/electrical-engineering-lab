@@ -19,19 +19,19 @@ window.EE_CHAPTERS.push({
           name: '架空输电线路每千米参数',
           tex: 'r_1 = \\frac{\\rho}{S}, \\qquad x_1 = 0.1445\\lg\\frac{D_m}{r_{\\mathrm{eq}}} + \\frac{0.0157}{n}, \\qquad b_1 = \\frac{7.58\\times 10^{-6}}{\\lg\\left(D_m/r_{\\mathrm{eq}}\\right)}',
           vars: '式中：$D_m = \\sqrt[3]{D_{12}D_{23}D_{31}}$ 为三相导线几何均距（$\\text{m}$）；$r_{\\mathrm{eq}}$ 为导线计算半径（单导线取半径 $r$，分裂导线取等值半径）；$n$ 为分裂根数；单位分别为 $\\Omega/\\text{km},\\ \\Omega/\\text{km},\\ \\text{S/km}$。',
-          note: '==高频经验值==：常规 $110\\sim 220\\text{ kV}$ 单分裂架空线 $x_1 \\approx 0.4\\ \\Omega/\\text{km}$，$b_1 \\approx 2.8\\times 10^{-6}\\text{ S/km}$；双/四分裂后 $x_1$ 降至 $0.33/0.28\\ \\Omega/\\text{km}$！'
+          note: '**高频经验值**：常规 $110\\sim 220\\text{ kV}$ 单分裂架空线 $x_1 \\approx 0.4\\ \\Omega/\\text{km}$，$b_1 \\approx 2.8\\times 10^{-6}\\text{ S/km}$；双/四分裂后 $x_1$ 降至 $0.33/0.28\\ \\Omega/\\text{km}$！'
         },
         {
           name: '双绕组变压器 $\\Gamma$ 型等值参数（有名值）',
           tex: 'R_T = \\frac{\\Delta P_k\\,U_N^2}{1000\\,S_N^2}, \\quad X_T = \\frac{U_k\\%\\,U_N^2}{100\\,S_N}, \\quad G_T = \\frac{\\Delta P_0}{1000\\,U_N^2}, \\quad B_T = \\frac{I_0\\%\\,S_N}{100\\,U_N^2}',
           vars: '式中：==严格注意单位==！$\\Delta P_k, \\Delta P_0$ 用 **$\\text{kW}$**；$S_N$ 用 **$\\text{MVA}$**；$U_N$ 用 **$\\text{kV}$**（归算到哪一侧就代哪一侧额定电压！）；算得 $R_T, X_T$ 为 **$\\Omega$**，$G_T, B_T$ 为 **$\\text{S}$**。',
-          note: '==必背单位防错==：若 $\\Delta P_k$ 给的是 $\\text{MW}$ 就不除以 $1000$；且电纳在等效电路中写为 **$-jB_T$**（代表吸收感性励磁无功）！'
+          note: '**必背单位防错**：若 $\\Delta P_k$ 给的是 $\\text{MW}$ 就不除以 $1000$；且电纳在等效电路中写为 **$-jB_T$**（代表吸收感性励磁无功）！'
         },
         {
           name: '三绕组变压器绕组参数拆解与非等容量折算',
           tex: '\\Delta P_{k(i\\text{-}j)} = \\Delta P_{k(i\\text{-}j)}\'\\left(\\frac{S_N}{S_{\\text{min}(i,j)}}\\right)^2, \\qquad \\Delta P_{k1} = \\frac{1}{2}\\left(\\Delta P_{k(1\\text{-}2)} + \\Delta P_{k(1\\text{-}3)} - \\Delta P_{k(2\\text{-}3)}\\right)',
           vars: '式中：短路电压百分数同理拆解 $U_{k1}\\% = \\frac{1}{2}(U_{k(1\\text{-}2)}\\% + U_{k(1\\text{-}3)}\\% - U_{k(2\\text{-}3)}\\%)$；**$U_k\\%$ 无需容量折算**！',
-          note: '==考研超级坑点==：三绕组拆解出的中间绕组 $U_{k2}\\%$ 有时会出现**微小的负值**（如 $-0.25\\%$），属等值电路正常现象（物理上只是三线圈互感耦合等效），千万别以为自己算错了！',
+          note: '**考研超级坑点**：三绕组拆解出的中间绕组 $U_{k2}\\%$ 有时会出现**微小的负值**（如 $-0.25\\%$），属等值电路正常现象（物理上只是三线圈互感耦合等效），千万别以为自己算错了！',
           wide: true
         }
       ],
@@ -64,7 +64,7 @@ window.EE_CHAPTERS.push({
             { title: '步骤 4：计算额定电压下全线充电无功 $Q_C$', math: 'Q_C = U_N^2 B = 110^2 \\times (221.62\\times 10^{-6}) \\approx 2.682\\text{ Mvar}' }
           ],
           answer: '$r_1 = \\mathbf{0.1703\\ \\Omega/\\text{km}}$，$x_1 = \\mathbf{0.4111\\ \\Omega/\\text{km}}$，$b_1 = \\mathbf{2.770\\ \\mu\\text{S/km}}$；全线 $R = \\mathbf{13.62\\ \\Omega}$，$X = \\mathbf{32.89\\ \\Omega}$，两侧支路各为 $j\\mathbf{110.81\\ \\mu\\text{S}}$；全线充电功率 $Q_C = \\mathbf{2.682\\text{ Mvar}}$。',
-          trap: '==易错红线==：$\\lg(D_m/r)$ 里分子分母必须同单位（**全化成米或全化成毫米**），且用的必须是**以 10 为底的常用对数 $\\lg$**，不是自然对数 $\\ln$！'
+          trap: '**易错红线**：$\\lg(D_m/r)$ 里分子分母必须同单位（**全化成米或全化成毫米**），且用的必须是**以 10 为底的常用对数 $\\lg$**，不是自然对数 $\\ln$！'
         },
         {
           id: 'ex-5-2',
@@ -79,7 +79,7 @@ window.EE_CHAPTERS.push({
             { title: '步骤 4：计算励磁支路导纳 $G_T, B_T$', math: 'G_T=\\frac{45}{1000\\times110^2}\\text{ S}\\approx3.719\\ \\mu\\text{S},\\qquad B_T\\approx\\frac{0.007\\times40}{110^2}\\text{ S}\\approx23.140\\ \\mu\\text{S}' }
           ],
           answer: '高压侧等值参数：$R_1 = \\mathbf{1.134\\ \\Omega},\\ R_2 = \\mathbf{0.378\\ \\Omega},\\ R_3 = \\mathbf{1.588\\ \\Omega}$；$X_1 = \\mathbf{32.519\\ \\Omega},\\ X_2 = \\mathbf{-0.756\\ \\Omega}$（工程常取 $0$），$X_3 = \\mathbf{20.419\\ \\Omega}$；励磁导纳 $Y_T = \\mathbf{3.719 - j23.140\\ \\mu\\text{S}}$。',
-          trap: '==超级易错红线==：1) 若忘了乘 $(40/20)^2=4$，算出的 $\\Delta P_{k3}$ 甚至会变成负数！2) 注意中压绕组 $X_2$ 为微负值属常见工程现象，计算中保留原值或按题示取 $0$ 均可。'
+          trap: '**超级易错红线**：1) 若忘了乘 $(40/20)^2=4$，算出的 $\\Delta P_{k3}$ 甚至会变成负数！2) 注意中压绕组 $X_2$ 为微负值属常见工程现象，计算中保留原值或按题示取 $0$ 均可。'
         }
       ],
       pitfalls: [
@@ -104,20 +104,20 @@ window.EE_CHAPTERS.push({
           name: '已知末端功率与电压求首端（逆向推算）',
           tex: '\\Delta U = \\frac{P_2\' R + Q_2\' X}{U_2}, \\qquad \\delta U = \\frac{P_2\' X - Q_2\' R}{U_2}, \\qquad U_1 = \\sqrt{(U_2 + \\Delta U)^2 + (\\delta U)^2}',
           vars: '式中：$P_2\' = P_2$，$Q_2\' = Q_2 - \\dfrac{1}{2}U_2^2 B$ 为**扣除末端半个电容充电功率后**流入阻抗支路的无功功率！',
-          note: '==高频坑点==：若已知的是**首端功率 $P_1\', Q_1\'$ 和首端电压 $U_1$** 求末端电压 $U_2$，则变为 $U_2 = \\sqrt{(U_1 - \\Delta U)^2 + (\\delta U)^2}$，其中 $\\Delta U = \\dfrac{P_1\'R+Q_1\'X}{U_1}$！',
+          note: '**高频坑点**：若已知的是**首端功率 $P_1\', Q_1\'$ 和首端电压 $U_1$** 求末端电压 $U_2$，则变为 $U_2 = \\sqrt{(U_1 - \\Delta U)^2 + (\\delta U)^2}$，其中 $\\Delta U = \\dfrac{P_1\'R+Q_1\'X}{U_1}$！',
           wide: true
         },
         {
           name: '阻抗支路功率损耗与导纳支路充电无功',
           tex: '\\Delta P = \\frac{P^2 + Q^2}{U^2}\\,R, \\qquad \\Delta Q = \\frac{P^2 + Q^2}{U^2}\\,X, \\qquad Q_{C2} = \\frac{1}{2}U_2^2 B',
           vars: '式中：$P, Q$ 为流入或流出串联阻抗 $R+jX$ 的功率（$\\text{MW},\\ \\text{Mvar}$）；$U$ 为同一端的线电压（$\\text{kV}$）；算得 $\\Delta P, \\Delta Q$ 直接为 $\\text{MW},\\ \\text{Mvar}$！',
-          note: '==必背防错==：计算阻抗损耗 $\\Delta P, \\Delta Q$ 时，**必须用同一节点的 $P, Q, U$**！切勿拿首端电压配末端功率！'
+          note: '**必背防错**：计算阻抗损耗 $\\Delta P, \\Delta Q$ 时，**必须用同一节点的 $P, Q, U$**！切勿拿首端电压配末端功率！'
         },
         {
           name: '变压器总功率损耗（阻抗 + 励磁）',
           tex: '\\Delta S_T = \\frac{P^2 + Q^2}{U^2}(R_T + jX_T) + \\left(\\Delta P_0 + j\\Delta Q_0\\right), \\qquad \\Delta Q_0 = \\frac{I_0\\%}{100}S_N\\left(\\frac{U}{U_N}\\right)^2',
           vars: '式中：变压器励磁支路消耗铁损 $\\Delta P_0$（与电压平方成正比）及感性励磁无功 $\\Delta Q_0$（**为正值消耗**，不是发出！）。',
-          note: '==对比记忆==：线路并联电容**抵消**末端无功（$Q_2\' = Q_2 - Q_{C2}$）；变压器励磁支路**叠加**在无功损耗上（$Q_{\\text{首}} = Q_{\\text{末}} + \\Delta Q_T + \\Delta Q_0$）！'
+          note: '**对比记忆**：线路并联电容**抵消**末端无功（$Q_2\' = Q_2 - Q_{C2}$）；变压器励磁支路**叠加**在无功损耗上（$Q_{\\text{首}} = Q_{\\text{末}} + \\Delta Q_T + \\Delta Q_0$）！'
         }
       ],
       blocks: [
@@ -150,7 +150,7 @@ window.EE_CHAPTERS.push({
             { title: '步骤 5：扣除首端充电功率 $Q_{C1}$ 得首端总输入功率 $S_1$', math: '\\begin{aligned}Q_{C1}&=\\tfrac12 U_1^2 B\\approx 1.17266\\text{ Mvar}\\\\ S_1&\\approx30.938451+j(16.296367-1.172659)\\text{ MVA}\\\\ &\\approx(30.938+j15.124)\\text{ MVA}\\end{aligned}' }
           ],
           answer: '首端电压 **$U_1 = 114.15\\text{ kV}$**（超前末端 $2.84^\\circ$，电压损耗 $6.15\\text{ kV}$ 即 $5.59\\%$）；阻抗损耗 $\\mathbf{0.938 + j2.346\\text{ MVA}}$；首端输入总功率 **$S_1 = 30.938 + j15.124\\text{ MVA}$**。',
-          trap: '==易错红线==：1) 很多同学只扣了末端 $Q_{C2}$ 却忘了扣**首端 $Q_{C1}$**！2) $\\delta U$ 公式中是 **$PX - QR$**（有功乘电抗减无功乘电阻），符号切勿写反！'
+          trap: '**易错红线**：1) 很多同学只扣了末端 $Q_{C2}$ 却忘了扣**首端 $Q_{C1}$**！2) $\\delta U$ 公式中是 **$PX - QR$**（有功乘电抗减无功乘电阻），符号切勿写反！'
         }
       ],
       pitfalls: [
@@ -193,7 +193,7 @@ window.EE_CHAPTERS.push({
             { title: '步骤 3（回代电压）：从已知首端 $U_1=115\\text{ kV}$ 顺推 $U_2$ 和 $U_3$', content: '注意用**流入各段首端**的功率（1-2 段用 $S_1$，2-3 段用 $S_{23}$！）：', math: '\\begin{aligned}\\Delta U_{12}&\\approx(36.12223\\times6+20.24445\\times12)/115\\approx3.9971\\text{ kV}\\\\ U_2&\\approx111.0029\\text{ kV}\\\\\\Delta U_{23}&\\approx(20.33058\\times8+10.66116\\times16)/111.0029\\approx3.0019\\text{ kV}\\\\ U_3&\\approx108.00\\text{ kV}\\end{aligned}' }
           ],
           answer: '电源输出功率 **$S_1 = 36.122 + j20.244\\text{ MVA}$**；节点 2 电压 **$U_2 = 111.00\\text{ kV}$**，末端节点 3 电压 **$U_3 = 108.00\\text{ kV}$**。',
-          trap: '==超级易错红线==：回代计算 $\\Delta U_{23}$ 时，分子代的是**流入 2-3 线路的功率 $S_{23}$**，千万不要把节点 2 的本地负荷 $S_{L2}$ 也算进去！'
+          trap: '**超级易错红线**：回代计算 $\\Delta U_{23}$ 时，分子代的是**流入 2-3 线路的功率 $S_{23}$**，千万不要把节点 2 的本地负荷 $S_{L2}$ 也算进去！'
         }
       ],
       pitfalls: [
@@ -217,13 +217,13 @@ window.EE_CHAPTERS.push({
           name: '最大负荷损耗时间 $\\tau$ 法年电能损耗',
           tex: '\\Delta A = \\Delta P_{\\max}\\,\\tau + \\Delta P_0\\,T, \\qquad \\tau \\approx \\left(0.124 + T_{\\max}\\times 10^{-4}\\right)^2 \\times 8760',
           vars: '式中：$\\Delta P_{\\max} = (S_{\\max}/U)^2 R$ 为最大负荷时的可变有功损耗（$\\text{MW}$）；$\\Delta P_0$ 为变压器空载铁损；$T$ 为年投运小时数（通常 $8760\\text{ h}$）。',
-          note: '==高频关系==：因为损耗与电流平方成正比，通常有 **$\\tau < T_{\\max}$**（只有负荷全年恒定不变时才 $\\tau = T_{\\max} = 8760\\text{ h}$）。'
+          note: '**高频关系**：因为损耗与电流平方成正比，通常有 **$\\tau < T_{\\max}$**（只有负荷全年恒定不变时才 $\\tau = T_{\\max} = 8760\\text{ h}$）。'
         },
         {
           name: '两台相同并联变压器经济运行临界负荷',
           tex: 'S_{\\mathrm{cr}} = S_N \\sqrt{\\frac{2\\,\\Delta P_0}{\\Delta P_k}} \\quad \\text{（推广到 } n\\text{ 与 } n+1\\text{ 台切换：} S_{\\mathrm{cr}} = S_N\\sqrt{n(n+1)\\frac{\\Delta P_0}{\\Delta P_k}}\\text{）}',
           vars: '式中：$S_N$ 为单台额定容量；$\\Delta P_0, \\Delta P_k$ 为单台空载损耗和短路损耗。',
-          note: '==判据==：总负荷 $S < S_{\\mathrm{cr}}$ 时**单台运行更省电**（少一份固定铁损）；$S > S_{\\mathrm{cr}}$ 时**两台并列运行更省电**（可变铜损减半）！'
+          note: '**判据**：总负荷 $S < S_{\\mathrm{cr}}$ 时**单台运行更省电**（少一份固定铁损）；$S > S_{\\mathrm{cr}}$ 时**两台并列运行更省电**（可变铜损减半）！'
         }
       ],
       blocks: [
@@ -251,7 +251,7 @@ window.EE_CHAPTERS.push({
             { title: '步骤 3：计算双主变经济运行临界负荷 $S_{\\mathrm{cr}}$', math: 'S_{\\mathrm{cr}} = 31.5\\sqrt{\\frac{2\\times 30}{160}} = 31.5\\sqrt{0.375} \\approx 19.29\\text{ MVA}' }
           ],
           answer: '(1) 年电能损耗 $\\Delta A \\approx \\mathbf{5239.9\\text{ MW}\\cdot\\text{h}}$（$\\tau \\approx 3410.93\\text{ h}$）；(2) 经济临界负荷 $S_{\\mathrm{cr}} \\approx \\mathbf{19.29\\text{ MVA}}$（负荷低于 $19.29\\text{ MVA}$ 时投 1 台更节能）。',
-          trap: '==易错红线==：求 $S_{\\mathrm{cr}}$ 时别把分子里的 **$2$** 漏掉了！单台损 $= \\Delta P_0 + \\Delta P_k (S/S_N)^2$，两台总损 $= 2\\Delta P_0 + \\frac{1}{2}\\Delta P_k(S/S_N)^2$，两式相等才得出 $\\sqrt{2\\Delta P_0/\\Delta P_k}$！'
+          trap: '**易错红线**：求 $S_{\\mathrm{cr}}$ 时别把分子里的 **$2$** 漏掉了！单台损 $= \\Delta P_0 + \\Delta P_k (S/S_N)^2$，两台总损 $= 2\\Delta P_0 + \\frac{1}{2}\\Delta P_k(S/S_N)^2$，两式相等才得出 $\\sqrt{2\\Delta P_0/\\Delta P_k}$！'
         }
       ],
       pitfalls: [
@@ -274,7 +274,7 @@ window.EE_CHAPTERS.push({
           name: '向基本级（通常选最高电压级）归算公式',
           tex: 'Z\' = Z\\cdot k^2, \\qquad Y\' = \\frac{Y}{k^2}, \\qquad U\' = U\\cdot k, \\qquad S\' = S \\quad \\left(k = \\frac{U_{\\text{基}}}{U_{\\text{原}}}\\right)',
           vars: '式中：$k$ 为实际变压器变比（如 $110/38.5$）之积；归算到哪一电压级，该级就称为**基本级**。',
-          note: '==防错检验==：电压越高，同等功率下电流越小、阻抗越大！所以**低压往高压归算，阻抗必然变大（乘 $k^2$）**，瞬间验证方向绝不出错！'
+          note: '**防错检验**：电压越高，同等功率下电流越小、阻抗越大！所以**低压往高压归算，阻抗必然变大（乘 $k^2$）**，瞬间验证方向绝不出错！'
         }
       ],
       blocks: [
@@ -300,7 +300,7 @@ window.EE_CHAPTERS.push({
             { title: '步骤 4：计及横分量，按恒功率负荷求精确解', content: '前三步按额定电压估损并忽略横分量。精确计算时，令 $y=|U\'_3|^2$，$R\'+jX\'=Z\'_\\Sigma$，取正常运行的高电压根。', math: '\\begin{aligned} y^2+[2(8R\'+4X\')-114^2]y+80|Z\'_\\Sigma|^2&=0\\\\ y&\\approx11521.68\\text{ kV}^2\\\\ U_3&=\\sqrt{y}/(k_1 k_2)\\approx11.8073\\text{ kV}\\\\ S_1&=8+j4+\\frac{80 Z\'_\\Sigma}{y}\\approx(8.199+j4.797)\\text{ MVA}\\end{aligned}' }
           ],
           answer: '**精确解**为 $S_1\\approx(8.199+j4.797)\\text{ MVA}$，$U_3\\approx11.81\\text{ kV}$。若采用额定电压估损、忽略横分量的两步法，则为 $(8.190+j4.759)\\text{ MVA}$ 和 $11.79\\text{ kV}$。',
-          trap: '==超级易错红线==：还原末端电压时必须除以**经过的全部变比连乘 $k_1 k_2$**！很多同学只除以 $k_1$ 或忘了算 $T_2$ 变比 $35/11$！'
+          trap: '**超级易错红线**：还原末端电压时必须除以**经过的全部变比连乘 $k_1 k_2$**！很多同学只除以 $k_1$ 或忘了算 $T_2$ 变比 $35/11$！'
         }
       ],
       pitfalls: [
@@ -324,7 +324,7 @@ window.EE_CHAPTERS.push({
           name: '无损空载长线末端电压升高公式',
           tex: 'U_2 = \\frac{U_1}{\\cos(\\beta l)}, \\qquad \\beta = \\omega\\sqrt{L_0 C_0} \\approx \\frac{2\\pi f}{c} \\approx 0.06^\\circ/\\text{km}',
           vars: '式中：$l$ 为线路长度（$\\text{km}$）；$c \\approx 3\\times 10^5\\text{ km/s}$ 为光速；$f=50\\text{ Hz}$ 时波长 $\\lambda = c/f = 6000\\text{ km}$，故每千米电角度 $360^\\circ/6000 = 0.06^\\circ/\\text{km}$！',
-          note: '==秒记推算==：$300\\text{ km}$ 对应 $18^\\circ$（升高 $5.1\\%$）；$400\\text{ km}$ 对应 $24^\\circ$（升高 $9.5\\%$）；$500\\text{ km}$ 对应 $30^\\circ$（升高 **$15.5\\%$**，已远超绝缘允许上限！）。'
+          note: '**秒记推算**：$300\\text{ km}$ 对应 $18^\\circ$（升高 $5.1\\%$）；$400\\text{ km}$ 对应 $24^\\circ$（升高 $9.5\\%$）；$500\\text{ km}$ 对应 $30^\\circ$（升高 **$15.5\\%$**，已远超绝缘允许上限！）。'
         }
       ],
       blocks: [
@@ -348,7 +348,7 @@ window.EE_CHAPTERS.push({
             { title: '步骤 2：求末端电压 $U_2$ 与升高百分数', math: 'U_2 = \\frac{500}{\\cos 24^\\circ} = \\frac{500}{0.91355} \\approx 547.32\\text{ kV}, \\qquad \\Delta U\\% = \\frac{547.32 - 500}{500}\\times 100\\% = +9.46\\%' }
           ],
           answer: '末端空载工频稳态电压约为 **$547.32\\text{ kV}$**，比首端高 **$9.46\\%$**。可采用并联电抗器吸收线路充电无功。安装位置、容量由系统计算确定。本题没有计算甩负荷瞬间的暂态峰值。',
-          trap: '==易错红线==：抑制费兰蒂效应装的是**并联电抗器**（吃感性无功抵消电容），千万不要误写成“并联电容器”或“串联电抗器”！'
+          trap: '**易错红线**：抑制费兰蒂效应装的是**并联电抗器**（吃感性无功抵消电容），千万不要误写成“并联电容器”或“串联电抗器”！'
         }
       ],
       pitfalls: [
