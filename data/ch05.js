@@ -55,12 +55,12 @@ window.EE_CHAPTERS.push({
           id: 'ex-5-1',
           title: '例题 5.1 · 110 kV 架空输电线路参数与 $\\Pi$ 型等值电路完整计算',
           tag: '计算例题 · 必考基础',
-          problem: '一条 $110\\text{ kV}$ 单回架空线路长 $L = 80\\text{ km}$，采用 LGJ-185 钢芯铝绞线（计算截面积 $S = 185\\text{ mm}^2$，外径 $d = 18.5\\text{ mm}$，铝电阻率 $\\rho = 31.5\\ \\Omega\\cdot\\text{mm}^2/\\text{km}$），三相导线水平排列，相邻相间距离 $D_{12} = D_{23} = 4\\text{ m}$，$D_{31} = 8\\text{ m}$。求：(1) 单位长度参数 $r_1, x_1, b_1$；(2) 全线 $\\Pi$ 型等值电路参数 $R, X, B/2$；(3) 额定电压 $110\\text{ kV}$ 下全线充电无功功率 $Q_C$。',
+          problem: '一条 $110\\text{ kV}$ 单回架空线路（50 Hz，三相完全换位）长 $L = 80\\text{ km}$，采用 LGJ-185 钢芯铝绞线（计算截面积 $S = 185\\text{ mm}^2$，外径 $d = 18.5\\text{ mm}$，铝电阻率 $\\rho = 31.5\\ \\Omega\\cdot\\text{mm}^2/\\text{km}$），三相导线水平排列，相邻相间距离 $D_{12} = D_{23} = 4\\text{ m}$，$D_{31} = 8\\text{ m}$。求：(1) 单位长度参数 $r_1, x_1, b_1$；(2) 全线 $\\Pi$ 型等值电路参数 $R, X, B/2$；(3) 额定电压 $110\\text{ kV}$ 下全线充电无功功率 $Q_C$。',
           hint: '先算半径 $r = d/2$（化成米！）与几何均距 $D_m$，再逐一代入 $r_1, x_1, b_1$ 公式，最后乘长度 $L = 80\\text{ km}$。',
           steps: [
             { title: '步骤 1：计算几何均距 $D_m$ 与导线半径 $r$', math: 'D_m = \\sqrt[3]{4\\times 4\\times 8} = \\sqrt[3]{128} \\approx 5.040\\text{ m}, \\qquad r = \\frac{18.5}{2}\\text{ mm} = 0.00925\\text{ m}' },
-            { title: '步骤 2：计算每千米参数 $r_1, x_1, b_1$', math: '\\begin{aligned} r_1 &= \\frac{31.5}{185} \\approx 0.1703\\ \\Omega/\\text{km}\\\\ \\lg\\frac{D_m}{r} &= \\lg\\frac{5.040}{0.00925} = \\lg(544.86) \\approx 2.7363\\\\ x_1 &= 0.1445\\times 2.7363 + 0.0157 \\approx 0.4111\\ \\Omega/\\text{km}\\\\ b_1 &= \\frac{7.58\\times 10^{-6}}{2.7363} \\approx 2.770\\times 10^{-6}\\text{ S/km} = 2.770\\ \\mu\\text{S/km} \\end{aligned}' },
-            { title: '步骤 3：求全线 $\\Pi$ 型参数与额定充电功率', math: 'R = 0.1703\\times 80 = 13.62\\ \\Omega, \\quad X = 0.4111\\times 80 = 32.89\\ \\Omega, \\quad \\frac{B}{2} = \\frac{2.770\\times 80}{2} = 110.81\\ \\mu\\text{S}' },
+            { title: '步骤 2：计算每千米参数 $r_1, x_1, b_1$', math: '\\begin{aligned} r_1 &= \\frac{31.5}{185} \\approx 0.1703\\ \\Omega/\\text{km}\\\\ \\lg\\frac{D_m}{r} &= \\lg\\frac{5.040}{0.00925} = \\lg(544.83) \\approx 2.7363\\\\ x_1 &= 0.1445\\times 2.7363 + 0.0157 \\approx 0.4111\\ \\Omega/\\text{km}\\\\ b_1 &= \\frac{7.58\\times 10^{-6}}{2.7363} \\approx 2.770\\times 10^{-6}\\text{ S/km} = 2.770\\ \\mu\\text{S/km} \\end{aligned}' },
+            { title: '步骤 3：求全线 $\\Pi$ 型参数与额定充电功率', math: 'R = 0.1703\\times 80 = 13.62\\ \\Omega, \\quad X = 0.4111\\times 80 = 32.89\\ \\Omega, \\quad \\frac{B}{2} = \\frac{2.770\\times 80}{2} \\approx 110.81\\ \\mu\\text{S}' },
             { title: '步骤 4：计算额定电压下全线充电无功 $Q_C$', math: 'Q_C = U_N^2 B = 110^2 \\times (221.62\\times 10^{-6}) \\approx 2.682\\text{ Mvar}' }
           ],
           answer: '$r_1 = \\mathbf{0.1703\\ \\Omega/\\text{km}}$，$x_1 = \\mathbf{0.4111\\ \\Omega/\\text{km}}$，$b_1 = \\mathbf{2.770\\ \\mu\\text{S/km}}$；全线 $R = \\mathbf{13.62\\ \\Omega}$，$X = \\mathbf{32.89\\ \\Omega}$，两侧支路各为 $j\\mathbf{110.81\\ \\mu\\text{S}}$；全线充电功率 $Q_C = \\mathbf{2.682\\text{ Mvar}}$。',
@@ -70,13 +70,13 @@ window.EE_CHAPTERS.push({
           id: 'ex-5-2',
           title: '例题 5.2 · 100/100/50 三绕组变压器等值参数归算（考研经典陷阱题）',
           tag: '计算例题 · 必考大题',
-          problem: '一台三相三绕组降压变压器，型号 $110/38.5/11\\text{ kV}$，额定容量 $40/40/20\\text{ MVA}$（容量比 **100/100/50**）。试验数据：$\\Delta P_0 = 45\\text{ kW}$，$I_0\\% = 0.7\\%$；短路电压 $U_{k(1\\text{-}2)}\\% = 10.5$，$U_{k(1\\text{-}3)}\\% = 17.5$，$U_{k(2\\text{-}3)}\\% = 6.5$；实测短路损耗 $\\Delta P_{k(1\\text{-}2)} = 200\\text{ kW}$（在 $40\\text{ MVA}$ 下测得），$\\Delta P_{k(1\\text{-}3)}\' = 90\\text{ kW}$（在 $20\\text{ MVA}$ 下测得），$\\Delta P_{k(2\\text{-}3)}\' = 65\\text{ kW}$（在 $20\\text{ MVA}$ 下测得）。求归算到 **$110\\text{ kV}$ 高压侧**的完整等值电路参数。',
-          hint: '==第一刀先折算非等容量短路损耗==！凡是涉及绕组 3（容量 $20\\text{ MVA}$）的实测损耗都要乘以 $(40/20)^2 = 4$；而 $U_k\\%$ 出厂已折算过，**直接拆解**！',
+          problem: '一台三相三绕组降压变压器，型号 $110/38.5/11\\text{ kV}$，额定容量 $40/40/20\\text{ MVA}$（容量比 **100/100/50**）。试验数据：$\\Delta P_0 = 45\\text{ kW}$，$I_0\\% = 0.7\\%$；短路电压 $U_{k(1\\text{-}2)}\\% = 10.5$，$U_{k(1\\text{-}3)}\\% = 17.5$，$U_{k(2\\text{-}3)}\\% = 6.5$；实测短路损耗 $\\Delta P_{k(1\\text{-}2)} = 200\\text{ kW}$（在 $40\\text{ MVA}$ 下测得），$\\Delta P_{k(1\\text{-}3)}\' = 90\\text{ kW}$（在 $20\\text{ MVA}$ 下测得），$\\Delta P_{k(2\\text{-}3)}\' = 65\\text{ kW}$（在 $20\\text{ MVA}$ 下测得）。求归算到 **$110\\text{ kV}$ 高压侧**的完整等值电路参数。 题给三组短路电压百分数均已归算至 40 MVA 基准。按常用近似，短路阻抗幅值代替漏抗，空载电流近似作为励磁电流。',
+          hint: '==第一刀先折算非等容量短路损耗==！凡是涉及绕组 3（容量 $20\\text{ MVA}$）的实测损耗都要乘以 $(40/20)^2 = 4$；而 $U_k\\%$ 本题已统一基准，**直接拆解**！',
           steps: [
             { title: '步骤 1：将 1-3 和 2-3 短路损耗折算至最大容量 $40\\text{ MVA}$', math: '\\begin{aligned} \\Delta P_{k(1\\text{-}2)} &= 200\\text{ kW}\\\\ \\Delta P_{k(1\\text{-}3)} &= 90\\times\\left(\\frac{40}{20}\\right)^2 = 360\\text{ kW}\\\\ \\Delta P_{k(2\\text{-}3)} &= 65\\times\\left(\\frac{40}{20}\\right)^2 = 260\\text{ kW} \\end{aligned}' },
             { title: '步骤 2：拆解各绕组等值损耗并求电阻 $R_1, R_2, R_3$', math: '\\begin{aligned} \\Delta P_{k1} &= \\frac{200+360-260}{2}=150\\text{ kW},\\quad \\Delta P_{k2} = \\frac{200+260-360}{2}=50\\text{ kW},\\quad \\Delta P_{k3} = \\frac{360+260-200}{2}=210\\text{ kW}\\\\ R_1 &= \\frac{150\\times 110^2}{1000\\times 40^2} = 1.134\\ \\Omega,\\quad R_2 = \\frac{50\\times 110^2}{1000\\times 40^2} = 0.378\\ \\Omega,\\quad R_3 = \\frac{210\\times 110^2}{1000\\times 40^2} = 1.588\\ \\Omega \\end{aligned}' },
             { title: '步骤 3：直接拆解 $U_k\\%$ 并求电抗 $X_1, X_2, X_3$', math: '\\begin{aligned} U_{k1}\\% &= \\frac{10.5+17.5-6.5}{2}=10.75\\%,\\quad U_{k2}\\% = \\frac{10.5+6.5-17.5}{2}=-0.25\\%,\\quad U_{k3}\\% = \\frac{17.5+6.5-10.5}{2}=6.75\\%\\\\ X_1 &= \\frac{10.75\\times 110^2}{100\\times 40}=32.519\\ \\Omega,\\quad X_2 = \\frac{-0.25\\times 110^2}{100\\times 40}=-0.756\\ \\Omega\\ (\\approx 0),\\quad X_3 = \\frac{6.75\\times 110^2}{100\\times 40}=20.419\\ \\Omega \\end{aligned}' },
-            { title: '步骤 4：计算励磁支路导纳 $G_T, B_T$', math: 'G_T = \\frac{45}{1000\\times 110^2} = 3.719\\ \\mu\\text{S}, \\qquad B_T = \\frac{0.7\\times 40}{100\\times 110^2} = 23.140\\ \\mu\\text{S}' }
+            { title: '步骤 4：计算励磁支路导纳 $G_T, B_T$', math: 'G_T=\\frac{45}{1000\\times110^2}\\text{ S}\\approx3.719\\ \\mu\\text{S},\\qquad B_T\\approx\\frac{0.007\\times40}{110^2}\\text{ S}\\approx23.140\\ \\mu\\text{S}' }
           ],
           answer: '高压侧等值参数：$R_1 = \\mathbf{1.134\\ \\Omega},\\ R_2 = \\mathbf{0.378\\ \\Omega},\\ R_3 = \\mathbf{1.588\\ \\Omega}$；$X_1 = \\mathbf{32.519\\ \\Omega},\\ X_2 = \\mathbf{-0.756\\ \\Omega}$（工程常取 $0$），$X_3 = \\mathbf{20.419\\ \\Omega}$；励磁导纳 $Y_T = \\mathbf{3.719 - j23.140\\ \\mu\\text{S}}$。',
           trap: '==超级易错红线==：1) 若忘了乘 $(40/20)^2=4$，算出的 $\\Delta P_{k3}$ 甚至会变成负数！2) 注意中压绕组 $X_2$ 为微负值属常见工程现象，计算中保留原值或按题示取 $0$ 均可。'
@@ -143,13 +143,13 @@ window.EE_CHAPTERS.push({
           problem: '一条 $110\\text{ kV}$ 输电线路的 $\\Pi$ 型等值电路总参数为 $R = 10\\ \\Omega$，$X = 25\\ \\Omega$，$B = 180\\ \\mu\\text{S}$。已知末端负荷功率 $S_2 = 30 + j15\\text{ MVA}$，末端运行电压 $U_2 = 108\\text{ kV}$。试精确计算：(1) 线路功率损耗与首端输入功率 $S_1$；(2) 电压降落纵分量 $\\Delta U$、横分量 $\\delta U$、首端电压 $U_1$ 及首末端相角差 $\\theta$。',
           hint: '严格按 $\\Pi$ 型电路从右向左（末端→阻抗→首端）顺序推算：先扣末端半电容 $Q_{C2}$ → 算阻抗损耗 $\\Delta S$ 与电压降落 $\\Delta U, \\delta U$ → 算首端 $U_1$ → 再扣首端半电容 $Q_{C1}$！',
           steps: [
-            { title: '步骤 1：计算末端充电无功 $Q_{C2}$ 与流出阻抗支路功率 $S_2\'$', math: 'Q_{C2} = \\frac{1}{2}U_2^2 B = 0.5\\times 108^2\\times 180\\times 10^{-6} = 1.050\\text{ Mvar}' },
-            { title: '步骤 2：扣除末端充电功率得 $S_2\'$', math: 'S_2\' = P_2 + j(Q_2 - Q_{C2}) = 30 + j(15 - 1.050) = 30 + j13.950\\text{ MVA}' },
-            { title: '步骤 3：计算串联阻抗功率损耗 $\\Delta S$ 与阻抗首端功率 $S_1\'$', math: '\\begin{aligned} \\Delta P &= \\frac{30^2 + 13.950^2}{108^2}\\times 10 = \\frac{1094.60}{11664}\\times 10 = 0.938\\text{ MW}\\\\ \\Delta Q &= \\frac{1094.60}{11664}\\times 25 = 2.346\\text{ Mvar}\\\\ S_1\' &= (30 + 0.938) + j(13.950 + 2.346) = 30.938 + j16.296\\text{ MVA} \\end{aligned}' },
-            { title: '步骤 4：计算电压降落纵/横分量与首端电压 $U_1$', math: '\\begin{aligned} \\Delta U &= \\frac{30\\times 10 + 13.950\\times 25}{108} = \\frac{648.75}{108} = 6.007\\text{ kV}\\\\ \\delta U &= \\frac{30\\times 25 - 13.950\\times 10}{108} = \\frac{610.50}{108} = 5.653\\text{ kV}\\\\ U_1 &= \\sqrt{(108 + 6.007)^2 + 5.653^2} = \\sqrt{12997.6 + 31.96} \\approx 114.15\\text{ kV}\\\\ \\theta &= \\arctan\\frac{\\delta U}{U_2 + \\Delta U} = \\arctan\\frac{5.653}{114.007} \\approx 2.84^\\circ \\end{aligned}' },
-            { title: '步骤 5：扣除首端充电功率 $Q_{C1}$ 得首端总输入功率 $S_1$', math: 'Q_{C1} = 0.5\\times 114.15^2\\times 180\\times 10^{-6} = 1.173\\text{ Mvar}, \\qquad S_1 = 30.938 + j(16.296 - 1.173) = 30.938 + j15.123\\text{ MVA}' }
+            { title: '步骤 1：计算末端充电无功', math: 'Q_{C2} = \\frac{1}{2}U_2^2 B = 0.5\\times 108^2\\times 180\\times 10^{-6} = 1.04976\\text{ Mvar}' },
+            { title: '步骤 2：扣除末端充电功率得 $S_2\'$', math: 'S\'_2=30+j(15-1.04976)=(30+j13.95024)\\text{ MVA}' },
+            { title: '步骤 3：计算串联阻抗功率损耗 $\\Delta S$ 与阻抗首端功率 $S_1\'$', math: '\\begin{aligned}\\Delta S&=\\frac{30^2+13.95024^2}{108^2}(10+j25)\\\\&\\approx(0.938451+j2.346127)\\text{ MVA}\\\\S\'_1&=S\'_2+\\Delta S\\approx(30.938451+j16.296367)\\text{ MVA}\\end{aligned}' },
+            { title: '步骤 4：计算电压降落纵/横分量与首端电压 $U_1$', math: '\\begin{aligned}\\Delta U&=(30\\times10+13.95024\\times25)/108=6.007\\text{ kV}\\\\\\delta U&=(30\\times25-13.95024\\times10)/108\\approx5.65276\\text{ kV}\\\\ U_1&=\\sqrt{(108+\\Delta U)^2+\\delta U^2}\\approx114.14705\\text{ kV}\\\\\\theta&=\\arctan(\\delta U/(108+\\Delta U))\\approx2.84^\\circ\\end{aligned}' },
+            { title: '步骤 5：扣除首端充电功率 $Q_{C1}$ 得首端总输入功率 $S_1$', math: '\\begin{aligned}Q_{C1}&=\\tfrac12 U_1^2 B\\approx 1.17266\\text{ Mvar}\\\\ S_1&\\approx30.938451+j(16.296367-1.172659)\\text{ MVA}\\\\ &\\approx(30.938+j15.124)\\text{ MVA}\\end{aligned}' }
           ],
-          answer: '首端电压 **$U_1 = 114.15\\text{ kV}$**（超前末端 $2.84^\\circ$，电压损耗 $6.15\\text{ kV}$ 即 $5.59\\%$）；阻抗损耗 $\\mathbf{0.938 + j2.346\\text{ MVA}}$；首端输入总功率 **$S_1 = 30.938 + j15.123\\text{ MVA}$**。',
+          answer: '首端电压 **$U_1 = 114.15\\text{ kV}$**（超前末端 $2.84^\\circ$，电压损耗 $6.15\\text{ kV}$ 即 $5.59\\%$）；阻抗损耗 $\\mathbf{0.938 + j2.346\\text{ MVA}}$；首端输入总功率 **$S_1 = 30.938 + j15.124\\text{ MVA}$**。',
           trap: '==易错红线==：1) 很多同学只扣了末端 $Q_{C2}$ 却忘了扣**首端 $Q_{C1}$**！2) $\\delta U$ 公式中是 **$PX - QR$**（有功乘电抗减无功乘电阻），符号切勿写反！'
         }
       ],
@@ -189,10 +189,10 @@ window.EE_CHAPTERS.push({
           hint: '第一步用额定电压 $110\\text{ kV}$ 从节点 3 倒推到节点 1 算功率；第二步从 $U_1 = 115\\text{ kV}$ 正推到节点 3 算电压！',
           steps: [
             { title: '步骤 1（前推功率）：先算 2-3 段损耗与流入 2-3 段的功率 $S_{23}$', math: '\\begin{aligned} \\Delta S_{23} &= \\frac{20^2 + 10^2}{110^2}(8 + j16) = \\frac{500}{12100}(8 + j16) = 0.331 + j0.661\\text{ MVA}\\\\ S_{23} &= (20 + 0.331) + j(10 + 0.661) = 20.331 + j10.661\\text{ MVA} \\end{aligned}' },
-            { title: '步骤 2（前推功率）：节点 2 汇总功率并算 1-2 段损耗与电源功率 $S_1$', math: '\\begin{aligned} S_{2\\Sigma} &= S_{23} + S_{L2} = (20.331+15) + j(10.661+8) = 35.331 + j18.661\\text{ MVA}\\\\ \\Delta S_{12} &= \\frac{35.331^2 + 18.661^2}{110^2}(6 + j12) = \\frac{1596.51}{12100}(6 + j12) = 0.792 + j1.583\\text{ MVA}\\\\ S_1 &= S_{2\\Sigma} + \\Delta S_{12} = 36.123 + j20.244\\text{ MVA} \\end{aligned}' },
-            { title: '步骤 3（回代电压）：从已知首端 $U_1=115\\text{ kV}$ 顺推 $U_2$ 和 $U_3$', content: '注意用**流入各段首端**的功率（1-2 段用 $S_1$，2-3 段用 $S_{23}$！）：', math: '\\begin{aligned} \\Delta U_{12} &= \\frac{36.123\\times 6 + 20.244\\times 12}{115} = \\frac{459.67}{115} = 3.997\\text{ kV} \\implies U_2 = 115 - 3.997 = 111.00\\text{ kV}\\\\ \\Delta U_{23} &= \\frac{20.331\\times 8 + 10.661\\times 16}{111.00} = \\frac{333.22}{111.00} = 3.002\\text{ kV} \\implies U_3 = 111.00 - 3.002 = 108.00\\text{ kV} \\end{aligned}' }
+            { title: '步骤 2（前推功率）：节点 2 汇总功率并算 1-2 段损耗与电源功率 $S_1$', math: '\\begin{aligned}S_{2\\Sigma}&=S_{23}+S_{L2}\\approx(35.33058+j18.66116)\\text{ MVA}\\\\\\Delta S_{12}&=\\frac{|S_{2\\Sigma}|^2}{110^2}(6+j12)\\approx(0.79165+j1.58329)\\text{ MVA}\\\\S_1&=S_{2\\Sigma}+\\Delta S_{12}\\approx(36.122+j20.244)\\text{ MVA}\\end{aligned}' },
+            { title: '步骤 3（回代电压）：从已知首端 $U_1=115\\text{ kV}$ 顺推 $U_2$ 和 $U_3$', content: '注意用**流入各段首端**的功率（1-2 段用 $S_1$，2-3 段用 $S_{23}$！）：', math: '\\begin{aligned}\\Delta U_{12}&\\approx(36.12223\\times6+20.24445\\times12)/115\\approx3.9971\\text{ kV}\\\\ U_2&\\approx111.0029\\text{ kV}\\\\\\Delta U_{23}&\\approx(20.33058\\times8+10.66116\\times16)/111.0029\\approx3.0019\\text{ kV}\\\\ U_3&\\approx108.00\\text{ kV}\\end{aligned}' }
           ],
-          answer: '电源输出功率 **$S_1 = 36.123 + j20.244\\text{ MVA}$**；节点 2 电压 **$U_2 = 111.00\\text{ kV}$**，末端节点 3 电压 **$U_3 = 108.00\\text{ kV}$**。',
+          answer: '电源输出功率 **$S_1 = 36.122 + j20.244\\text{ MVA}$**；节点 2 电压 **$U_2 = 111.00\\text{ kV}$**，末端节点 3 电压 **$U_3 = 108.00\\text{ kV}$**。',
           trap: '==超级易错红线==：回代计算 $\\Delta U_{23}$ 时，分子代的是**流入 2-3 线路的功率 $S_{23}$**，千万不要把节点 2 的本地负荷 $S_{L2}$ 也算进去！'
         }
       ],
@@ -246,11 +246,11 @@ window.EE_CHAPTERS.push({
           problem: '(1) 某 $110\\text{ kV}$ 线路电阻 $R = 12\\ \\Omega$，年最大负荷 $S_{\\max} = 35 + j18\\text{ MVA}$，维持运行电压 $110\\text{ kV}$，年最大负荷利用小时数 $T_{\\max} = 5000\\text{ h}$，用 $\\tau$ 法估算全年电能损耗 $\\Delta A$；(2) 变电站有两台相同主变，$S_N = 31.5\\text{ MVA}$，$\\Delta P_0 = 30\\text{ kW}$，$\\Delta P_k = 160\\text{ kW}$，求 1 台与 2 台切换的经济临界负荷 $S_{\\mathrm{cr}}$。',
           hint: '第一问先算最大负荷视在功率与 $\\Delta P_{\\max}$，再算 $\\tau$ 相乘；第二问直接套用 $S_{\\mathrm{cr}}$ 公式。',
           steps: [
-            { title: '步骤 1：计算最大负荷下的有功损耗 $\\Delta P_{\\max}$', math: 'S_{\\max} = \\sqrt{35^2 + 18^2} \\approx 39.36\\text{ MVA}, \\qquad \\Delta P_{\\max} = \\left(\\frac{39.36}{110}\\right)^2 \\times 12 \\approx 1.536\\text{ MW}' },
-            { title: '步骤 2：求最大负荷损耗小时数 $\\tau$ 与年线损 $\\Delta A$', math: '\\tau = (0.124 + 5000\\times 10^{-4})^2 \\times 8760 = 0.624^2 \\times 8760 \\approx 3410.9\\text{ h}, \\qquad \\Delta A = 1.536\\times 3410.9 \\approx 5239.9\\text{ MW}\\cdot\\text{h}' },
+            { title: '步骤 1：计算最大负荷下的有功损耗 $\\Delta P_{\\max}$', math: '|S_{\\max}|=\\sqrt{35^2+18^2}\\approx39.36\\text{ MVA},\\quad\\Delta P_{\\max}=\\frac{1549}{110^2}\\times12\\approx1.536198\\text{ MW}' },
+            { title: '步骤 2：求最大负荷损耗小时数 $\\tau$ 与年线损 $\\Delta A$', math: '\\tau = (0.124 + 5000\\times 10^{-4})^2 \\times 8760 = 0.624^2 \\times 8760 \\approx 3410.93\\text{ h}, \\qquad \\Delta A = 1.536198\\times 3410.93 \\approx 5239.9\\text{ MW}\\cdot\\text{h}' },
             { title: '步骤 3：计算双主变经济运行临界负荷 $S_{\\mathrm{cr}}$', math: 'S_{\\mathrm{cr}} = 31.5\\sqrt{\\frac{2\\times 30}{160}} = 31.5\\sqrt{0.375} \\approx 19.29\\text{ MVA}' }
           ],
-          answer: '(1) 年电能损耗 $\\Delta A \\approx \\mathbf{5239.9\\text{ MW}\\cdot\\text{h}}$（$\\tau \\approx 3410.9\\text{ h}$）；(2) 经济临界负荷 $S_{\\mathrm{cr}} \\approx \\mathbf{19.29\\text{ MVA}}$（负荷低于 $19.29\\text{ MVA}$ 时投 1 台更节能）。',
+          answer: '(1) 年电能损耗 $\\Delta A \\approx \\mathbf{5239.9\\text{ MW}\\cdot\\text{h}}$（$\\tau \\approx 3410.93\\text{ h}$）；(2) 经济临界负荷 $S_{\\mathrm{cr}} \\approx \\mathbf{19.29\\text{ MVA}}$（负荷低于 $19.29\\text{ MVA}$ 时投 1 台更节能）。',
           trap: '==易错红线==：求 $S_{\\mathrm{cr}}$ 时别把分子里的 **$2$** 漏掉了！单台损 $= \\Delta P_0 + \\Delta P_k (S/S_N)^2$，两台总损 $= 2\\Delta P_0 + \\frac{1}{2}\\Delta P_k(S/S_N)^2$，两式相等才得出 $\\sqrt{2\\Delta P_0/\\Delta P_k}$！'
         }
       ],
@@ -292,13 +292,14 @@ window.EE_CHAPTERS.push({
           title: '例题 5.6 · 110/35/10 kV 三级电压开式网归算潮流综合计算',
           tag: '计算例题 · 进阶大题',
           problem: '某三级电压辐射供电系统（忽略励磁支路与线路电容）：$110\\text{ kV}$ 电源（$U_1 = 114\\text{ kV}$）→ $110\\text{ kV}$ 线路（$Z_{L1} = 8 + j20\\ \\Omega$）→ 变压器 $T_1$（变比 $110/38.5\\text{ kV}$，归算至 $110\\text{ kV}$ 侧 $Z_{T1} = 1.5 + j36\\ \\Omega$）→ $35\\text{ kV}$ 线路（$Z_{L2} = 2 + j3\\ \\Omega$）→ 变压器 $T_2$（变比 $35/11\\text{ kV}$，归算至 $35\\text{ kV}$ 侧 $Z_{T2} = 0.35 + j4.2\\ \\Omega$）→ 末端 $10\\text{ kV}$ 负荷 $S_3 = 8 + j4\\text{ MVA}$。求电源输出功率 $S_1$ 及负荷端 $10\\text{ kV}$ 侧**实际运行电压 $U_3$**。',
-          hint: '选 **$110\\text{ kV}$ 为基本级**，将 $35\\text{ kV}$ 侧的 $Z_{L2}+Z_{T2}$ 乘以 $k_1^2 = (110/38.5)^2$ 归算合并，算得末端归算电压 $U_3\'$ 后除以 $k_1 k_2$ 即得真实电压！',
+          hint: '选 **$110\\text{ kV}$ 为基本级**，将 $35\\text{ kV}$ 侧的 $Z_{L2}+Z_{T2}$ 乘以 $k_1^2 = (110/38.5)^2$ 归算合并，算得末端归算电压 $U_3\'$ 后除以 $k_1 k_2$ 即得真实电压！ 最后用恒功率负荷方程校验，区分近似解和精确解。',
           steps: [
             { title: '步骤 1：计算变比并将 $35\\text{ kV}$ 侧阻抗归算到 $110\\text{ kV}$ 基本级', math: '\\begin{aligned} k_1 &= \\frac{110}{38.5} = 2.8571, \\qquad k_2 = \\frac{35}{11} = 3.1818, \\qquad k_1^2 = 8.1633\\\\ Z_{2}\' &= (Z_{L2} + Z_{T2})\\cdot k_1^2 = (2.35 + j7.2)\\times 8.1633 = 19.18 + j58.78\\ \\Omega\\\\ Z_{\\Sigma}\' &= (8+1.5+19.18) + j(20+36+58.78) = 28.68 + j114.78\\ \\Omega \\end{aligned}' },
             { title: '步骤 2：按额定电压 $110\\text{ kV}$ 计算总损耗与首端功率 $S_1$', math: '\\begin{aligned} \\Delta S &= \\frac{8^2 + 4^2}{110^2}(28.68 + j114.78) = \\frac{80}{12100}(28.68 + j114.78) = 0.190 + j0.759\\text{ MVA}\\\\ S_1 &= 8.190 + j4.759\\text{ MVA} \\end{aligned}' },
-            { title: '步骤 3：计算归算电压降落并还原为 $10\\text{ kV}$ 侧实际电压', math: '\\begin{aligned} \\Delta U\' &= \\frac{8.190\\times 28.68 + 4.759\\times 114.78}{114} = \\frac{781.13}{114} = 6.852\\text{ kV}\\\\ U_3\' &= 114 - 6.852 = 107.148\\text{ kV}\\\\ U_3 &= \\frac{U_3\'}{k_1\\cdot k_2} = \\frac{107.148}{2.8571\\times 3.1818} = \\frac{107.148}{9.0909} \\approx 11.79\\text{ kV} \\end{aligned}' }
+            { title: '步骤 3：忽略横分量，求末端电压近似值', math: '\\begin{aligned}\\Delta U\'&=(P_1R\'+Q_1X\')/114\\approx6.8518\\text{ kV}\\\\ U_3\'&\\approx107.1482\\text{ kV}\\\\U_3&=U_3\'/(k_1 k_2)\\approx11.79\\text{ kV}\\end{aligned}' },
+            { title: '步骤 4：计及横分量，按恒功率负荷求精确解', content: '前三步按额定电压估损并忽略横分量。精确计算时，令 $y=|U\'_3|^2$，$R\'+jX\'=Z\'_\\Sigma$，取正常运行的高电压根。', math: '\\begin{aligned} y^2+[2(8R\'+4X\')-114^2]y+80|Z\'_\\Sigma|^2&=0\\\\ y&\\approx11521.68\\text{ kV}^2\\\\ U_3&=\\sqrt{y}/(k_1 k_2)\\approx11.8073\\text{ kV}\\\\ S_1&=8+j4+\\frac{80 Z\'_\\Sigma}{y}\\approx(8.199+j4.797)\\text{ MVA}\\end{aligned}' }
           ],
-          answer: '电源输出功率 **$S_1 = 8.190 + j4.759\\text{ MVA}$**；负荷端 $10\\text{ kV}$ 侧实际运行电压 **$U_3 \\approx 11.79\\text{ kV}$**（偏高！说明轻载下两级 $+10\\%$ 二次额定变比叠加使末端过压，需上调分接头降压）。',
+          answer: '**精确解**为 $S_1\\approx(8.199+j4.797)\\text{ MVA}$，$U_3\\approx11.81\\text{ kV}$。若采用额定电压估损、忽略横分量的两步法，则为 $(8.190+j4.759)\\text{ MVA}$ 和 $11.79\\text{ kV}$。',
           trap: '==超级易错红线==：还原末端电压时必须除以**经过的全部变比连乘 $k_1 k_2$**！很多同学只除以 $k_1$ 或忘了算 $T_2$ 变比 $35/11$！'
         }
       ],
@@ -346,7 +347,7 @@ window.EE_CHAPTERS.push({
             { title: '步骤 1：计算总电角度 $\\beta l$', math: '\\beta l = 0.06^\\circ/\\text{km} \\times 400\\text{ km} = 24^\\circ' },
             { title: '步骤 2：求末端电压 $U_2$ 与升高百分数', math: 'U_2 = \\frac{500}{\\cos 24^\\circ} = \\frac{500}{0.91355} \\approx 547.32\\text{ kV}, \\qquad \\Delta U\\% = \\frac{547.32 - 500}{500}\\times 100\\% = +9.46\\%' }
           ],
-          answer: '末端空载工频电压升至 **$547.32\\text{ kV}$**（升高 **$+9.46\\%$**，已接近 $550\\text{ kV}$ 最高工作电压红线！）。工程上必须在线路首末端装设**高压并联电抗器**（常补偿 $60\\%\\sim 80\\%$ 容性充电无功）以限制过电压。',
+          answer: '末端空载工频稳态电压约为 **$547.32\\text{ kV}$**，比首端高 **$9.46\\%$**。可采用并联电抗器吸收线路充电无功。安装位置、容量由系统计算确定。本题没有计算甩负荷瞬间的暂态峰值。',
           trap: '==易错红线==：抑制费兰蒂效应装的是**并联电抗器**（吃感性无功抵消电容），千万不要误写成“并联电容器”或“串联电抗器”！'
         }
       ],

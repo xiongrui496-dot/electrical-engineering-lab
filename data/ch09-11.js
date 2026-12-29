@@ -121,14 +121,14 @@ window.EE_CHAPTERS.push(
             id: 'ex-9-1',
             title: '例题 9.1 · 单机无穷大系统静态稳定极限、功角与储备系数计算',
             tag: '计算例题 · 经典必考',
-            problem: '某隐极发电机经升压变与双回输电线路接至无穷大系统母线（标幺值）：$E_q = 1.25$，$U = 1.00$，总联系电抗 $X_\\Sigma = 0.80$。当前稳态输送有功 $P_0 = 1.20$。求：(1) 静态稳定极限功率 $P_{\\max}$；(2) 当前运行功角 $\\delta_0$ 并判定是否静态稳定；(3) 静态稳定储备系数 $K_p$（判断是否满足 $K_p \\ge 20\\%$ 规程要求）。',
+            problem: '某隐极发电机经升压变与双回输电线路接至无穷大系统母线（标幺值）：$E_q = 1.25$，$U = 1.00$，总联系电抗 $X_\\Sigma = 0.80$。当前稳态输送有功 $P_0 = 1.20$。求：(1) 静态稳定极限功率 $P_{\\max}$；(2) 当前运行功角 $\\delta_0$ 并判定是否静态稳定；(3) 静态稳定储备系数 $K_p$（判断是否满足 $K_p \\ge 20\\%$ 题设要求）。',
             hint: '直接套用 $P_{\\max} = E_q U / X_\\Sigma$、$\\delta_0 = \\arcsin(P_0/P_{\\max})$ 及 $K_p$ 公式！',
             steps: [
               { title: '步骤 1：求静态稳定功率极限 $P_{\\max}$', math: 'P_{\\max} = \\frac{1.25 \\times 1.00}{0.80} = 1.5625' },
-              { title: '步骤 2：求运行功角 $\\delta_0$ 与判定稳定性', math: '\\sin\\delta_0 = \\frac{1.20}{1.5625} = 0.7680 \\implies \\delta_0 = 50.17^\\circ < 90^\\circ \\quad \\left(\\frac{\\mathrm{d}P_e}{\\mathrm{d}\\delta}>0,\\ \\text{静态稳定！}\\right)' },
-              { title: '步骤 3：计算静态稳定储备系数 $K_p$', math: 'K_p = \\frac{1.5625 - 1.20}{1.20}\\times 100\\% = 30.2\\% \\ge 20\\% \\quad (\\text{满足规程要求！})' }
+              { title: '步骤 2：求运行功角 $\\delta_0$ 与判定稳定性', math: '\\sin\\delta_0=0.768\\ \\Longrightarrow\\ \\delta_0\\approx50.17^\\circ\\ \\text{或}\\ 129.83^\\circ,\\qquad \\frac{\\mathrm dP_e}{\\mathrm d\\delta}=1.5625\\cos\\delta' },
+              { title: '步骤 3：计算静态稳定储备系数 $K_p$', math: 'K_p = \\frac{1.5625 - 1.20}{1.20}\\times 100\\% = 30.2\\% \\ge 20\\% \\quad (\\text{满足题设要求！})' }
             ],
-            answer: '功率极限 $P_{\\max} = \\mathbf{1.5625}$；运行功角 $\\delta_0 = \\mathbf{50.17^\\circ}$（静态稳定）；储备系数 $K_p = \\mathbf{30.2\\%}$（合格）。',
+            answer: '功率极限 **$1.5625$ p.u.** 正常运行取上升段的 **$50.17^\\circ$**，同步功率系数为正，静态稳定，储备系数 **$30.2\\%$**，满足题设要求。另一解 $129.83^\\circ$ 位于下降段，静态不稳定。',
             trap: '==易错红线==：求 $K_p$ 时分母是**当前功率 $P_0$**，不是功率极限 $P_{\\max}$！'
           }
         ],
@@ -177,11 +177,11 @@ window.EE_CHAPTERS.push(
             hint: '分别求出 $\\delta_0$ 与 $\\delta_h$（务必化成弧度！），再积分求 $S_{\\mathrm{acc}}$ 与 $S_{\\mathrm{dec,max}}$ 比较大小！',
             steps: [
               { title: '步骤 1：求初始功角 $\\delta_0$、极限点 $\\delta_h$ 与弧度值', math: '\\begin{aligned} \\delta_0 &= \\arcsin\\frac{0.80}{1.80} = 26.39^\\circ = 0.4606\\text{ rad}\\\\ \\delta_c &= 70^\\circ = 1.2217\\text{ rad}\\\\ \\delta_h &= 180^\\circ - \\arcsin\\frac{0.80}{1.40} = 180^\\circ - 34.85^\\circ = 145.15^\\circ = 2.5333\\text{ rad} \\end{aligned}' },
-              { title: '步骤 2：计算加速面积 $S_{\\mathrm{acc}}$', math: 'S_{\\mathrm{acc}} = 0.80(1.2217 - 0.4606) + 0.60(\\cos 70^\\circ - \\cos 26.39^\\circ) = 0.6089 - 0.3323 = 0.2766' },
-              { title: '步骤 3：计算最大减速面积 $S_{\\mathrm{dec,max}}$', math: 'S_{\\mathrm{dec,max}} = -0.80(2.5333 - 1.2217) + 1.40(\\cos 70^\\circ - \\cos 145.15^\\circ) = -1.0493 + 1.6277 = 0.5784' }
+              { title: '步骤 2：计算加速面积 $S_{\\mathrm{acc}}$', math: 'S_{\\mathrm{acc}}=0.8(\\delta_c-\\delta_0)+0.6(\\cos\\delta_c-\\cos\\delta_0)\\approx0.276669' },
+              { title: '步骤 3：计算最大减速面积 $S_{\\mathrm{dec,max}}$', math: 'S_{\\mathrm{dec,max}}=1.4(\\cos\\delta_c-\\cos\\delta_h)-0.8(\\delta_h-\\delta_c)\\approx0.578447' }
             ],
-            answer: '加速面积 $S_{\\mathrm{acc}} = \\mathbf{0.2766} < S_{\\mathrm{dec,max}} = \\mathbf{0.5784}$，减速裕度充沛，系统**暂态稳定**！',
-            trap: '==超级易错红线==：$\\int \\sin\\delta\\,\\mathrm{d}\\delta = -\\cos\\delta$！代入上下限时正负号极易弄错，算完一定检查 **$S_{\\mathrm{acc}} > 0$ 且 $S_{\\mathrm{dec,max}} > 0$**，否则一定是符号写反了！'
+            answer: '$S_{\\mathrm{acc}}\\approx0.2767<S_{\\mathrm{dec,max}}\\approx0.5784$，系统**首摆稳定**。积分用弧度，按原始参数计算后再统一舍入。',
+            trap: '切除后不稳定平衡角 $\\delta_h$ 用来计算最大可用减速面积。稳定时，实际首摆最大角是累计净减速面积首次等于加速面积的位置。'
           }
         ],
         pitfalls: [
@@ -249,11 +249,11 @@ window.EE_CHAPTERS.push(
             problem: '沿用例题 9.2 数据（$P_m = 0.80,\\ P_{I\\max} = 1.80,\\ P_{II\\max} = 0.60,\\ P_{III\\max} = 1.40$），已求得 $\\delta_0 = 26.39^\\circ\\ (0.4606\\text{ rad})$，$\\delta_h = 145.15^\\circ\\ (2.5333\\text{ rad})$。求系统的**极限切除角 $\\delta_{\\mathrm{cr}}$**，并反代验算此时 $S_{\\mathrm{acc}} = S_{\\mathrm{dec,max}}$。',
             hint: '直接套用 $\\cos\\delta_{\\mathrm{cr}}$ 解析公式，务必保证 $\\delta_h - \\delta_0$ 是弧度！',
             steps: [
-              { title: '步骤 1：计算 $\\cos\\delta_{\\mathrm{cr}}$ 并求 $\\delta_{\\mathrm{cr}}$', math: '\\begin{aligned} \\cos\\delta_{\\mathrm{cr}} &= \\frac{0.80\\times(2.5333 - 0.4606) + 1.40\\cos 145.15^\\circ - 0.60\\cos 26.39^\\circ}{1.40 - 0.60}\\\\ &= \\frac{1.6582 - 1.1489 - 0.5375}{0.80} = \\frac{-0.0282}{0.80} = -0.0352\\\\ \\delta_{\\mathrm{cr}} &= \\arccos(-0.0352) \\approx 92.02^\\circ\\ (1.6060\\text{ rad}) \\end{aligned}' },
-              { title: '步骤 2：验算加速面积与最大减速面积相等', math: '\\begin{aligned} S_{\\mathrm{acc}} &= 0.80(1.6060 - 0.4606) + 0.60(-0.0352 - 0.8958) = 0.9163 - 0.5586 = 0.3577\\\\ S_{\\mathrm{dec}} &= -0.80(2.5333 - 1.6060) + 1.40(-0.0352 + 0.8206) = -0.7418 + 1.0996 = 0.3578\\ \\checkmark \\end{aligned}' }
+              { title: '步骤 1：计算 $\\cos\\delta_{\\mathrm{cr}}$ 并求 $\\delta_{\\mathrm{cr}}$', math: '\\begin{aligned}\\cos\\delta_{\\mathrm{cr}}&=\\frac{0.8(\\delta_h-\\delta_0)+1.4\\cos\\delta_h-0.6\\cos\\delta_0}{1.4-0.6}\\\\ &\\approx-0.0352024\\\\ \\delta_{\\mathrm{cr}}&\\approx1.606006\\text{ rad}\\approx92.02^\\circ\\end{aligned}' },
+              { title: '步骤 2：验算加速面积与最大减速面积相等', math: '\\begin{aligned} S_{\\mathrm{acc}}&=0.8(\\delta_{\\mathrm{cr}}-\\delta_0)+0.6(\\cos\\delta_{\\mathrm{cr}}-\\cos\\delta_0)\\approx0.357756\\\\S_{\\mathrm{dec,max}}&=1.4(\\cos\\delta_{\\mathrm{cr}}-\\cos\\delta_h)-0.8(\\delta_h-\\delta_{\\mathrm{cr}})\\approx0.357756\\end{aligned}' }
             ],
             answer: '极限切除角 **$\\delta_{\\mathrm{cr}} \\approx 92.02^\\circ$**（验证 $S_{\\mathrm{acc}} \\approx S_{\\mathrm{dec}} \\approx 0.3578$ 完全吻合！）。本例以未舍入的临界角为界。早于该角切除时首摆稳定，恰在该角切除时临界稳定，晚于该角切除时失步。',
-            trap: '==超级易错红线==：分子中 $\\cos\\delta_h$ 是**负值**（$\\cos 145.15^\\circ = -0.8206$），很多同学写成正数直接导致 $|\\cos\\delta_{\\mathrm{cr}}| > 1$ 无解！'
+            trap: '计算时保留反三角函数的精度，最后再把弧度换成角度。$\\cos\\delta_h<0$，若余弦结果超出 $[-1,1]$，要检查参数是否存在可达的临界角。'
           }
         ],
         pitfalls: [
@@ -300,7 +300,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 2：求第一步功角增量 $\\Delta\\delta_1$ 与 $0.05\\text{ s}$ 功角', math: '\\Delta\\delta_1 = 0.5\\times\\frac{18000}{8.0}\\times 0.5333\\times (0.05)^2 = 1.500^\\circ, \\qquad \\delta(0.05) = 26.39^\\circ + 1.500^\\circ = 27.89^\\circ' }
             ],
             answer: '首步增量 **$\\Delta\\delta_1 = 1.500^\\circ$**，$t = 0.05\\text{ s}$ 时转子功角增至 **$\\mathbf{27.89^\\circ}$**。',
-            trap: '==易错红线==：第一时段一定要乘 **$0.5$**（平均了 $t=0_-$ 的 $\\Delta P=0$ 与 $t=0_+$ 的 $\\Delta P_{(0_+)}$），漏乘会大出一倍！'
+            trap: '**首步系数**来自初始相对角速度为零时的匀加速近似，$\\Delta\\delta_1\\approx\\frac12\\ddot\\delta(0^+)\\Delta t^2$。若初始相对角速度不为零，还要计入初速度项。'
           }
         ],
         pitfalls: [
@@ -431,16 +431,17 @@ window.EE_CHAPTERS.push(
             id: 'ex-10-1',
             title: '例题 10.1 · 110 kV 双段辐射网三段式电流保护整定与灵敏度校验（考研头号压轴）',
             tag: '计算例题 · 压轴必考',
-            problem: '单侧电源 $110\\text{ kV}$ 辐射网络 A—B—C（取平均额定电压 $U_{\\mathrm{av}} = 115\\text{ kV}$，相电压 $U_\\varphi = 66395.3\\text{ V}$）：系统最小电抗 $X_{s.\\min} = 6\\ \\Omega$，最大电抗 $X_{s.\\max} = 8\\ \\Omega$；线路 AB 长 $L_1 = 30\\text{ km}$（$x_1 = 0.4\\ \\Omega/\\text{km},\\ X_{AB} = 12\\ \\Omega$）；线路 BC 长 $L_2 = 70\\text{ km}$（$X_{BC} = 28\\ \\Omega$）。AB 线最大负荷电流 $I_{L.\\max} = 250\\text{ A}$。取 $K_{\\mathrm{rel}}^I = 1.2,\\ K_{\\mathrm{rel}}^{II} = 1.15,\\ K_{\\mathrm{rel}}^{III} = 1.2,\\ K_{\\mathrm{ss}} = 1.5,\\ K_{\\mathrm{re}} = 0.85,\\ \\Delta t = 0.5\\text{ s}$。试对保护 1（装于 A 侧）进行 I、II、III 段完整整定计算、I 段最大/最小保护范围及 II、III 段灵敏度校验！',
-            svg: '<svg viewBox="0 0 600 84" xmlns="http://www.w3.org/2000/svg"><g stroke="#102a52" stroke-width="2" fill="none"><circle cx="38" cy="40" r="18" fill="#e8f2ff" stroke="#145de5"/><text x="38" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#145de5" stroke="none">S</text><line x1="56" y1="40" x2="112" y2="40"/><text x="84" y="30" text-anchor="middle" font-size="11" fill="#102a52" stroke="none">6~8 Ω</text><line x1="112" y1="18" x2="112" y2="62" stroke-width="4" stroke="#145de5"/><text x="112" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#145de5" stroke="none">A</text><rect x="128" y="29" width="24" height="22" rx="3" fill="#fff1f2" stroke="#dc2626"/><text x="140" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" stroke="none">1</text><line x1="152" y1="40" x2="310" y2="40"/><text x="230" y="30" text-anchor="middle" font-size="11" fill="#102a52" stroke="none">AB: 30 km (12 Ω)</text><line x1="310" y1="18" x2="310" y2="62" stroke-width="4" stroke="#145de5"/><text x="310" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#145de5" stroke="none">B</text><rect x="326" y="29" width="24" height="22" rx="3" fill="#fff1f2" stroke="#dc2626"/><text x="338" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" stroke="none">2</text><line x1="350" y1="40" x2="540" y2="40"/><text x="445" y="30" text-anchor="middle" font-size="11" fill="#102a52" stroke="none">BC: 70 km (28 Ω)</text><line x1="540" y1="18" x2="540" y2="62" stroke-width="4" stroke="#145de5"/><text x="540" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#145de5" stroke="none">C</text></g></svg>',
+            problem: '单侧电源 $110\\text{ kV}$ 辐射网络 A—B—C（取平均额定电压 $U_{\\mathrm{av}} = 115\\text{ kV}$，相电压 $U_\\varphi = 66395.3\\text{ V}$）：系统最小电抗 $X_{s.\\min} = 6\\ \\Omega$，最大电抗 $X_{s.\\max} = 8\\ \\Omega$；线路 AB 长 $L_1 = 30\\text{ km}$（$x_1 = 0.4\\ \\Omega/\\text{km},\\ X_{AB} = 12\\ \\Omega$）；线路 BC 长 $L_2 = 70\\text{ km}$（$X_{BC} = 28\\ \\Omega$）。AB 线最大负荷电流 $I_{L.\\max} = 250\\text{ A}$。取 $K_{\\mathrm{rel}}^I = 1.2,\\ K_{\\mathrm{rel}}^{II} = 1.15,\\ K_{\\mathrm{rel}}^{III} = 1.2,\\ K_{\\mathrm{ss}} = 1.5,\\ K_{\\mathrm{re}} = 0.85,\\ \\Delta t = 0.5\\text{ s}$。试对保护 1（装于 A 侧）进行 I、II、III 段完整整定计算、I 段最大/最小保护范围及 II、III 段灵敏度校验！ 正、负序电抗取相同值，忽略电阻。若下级 III 段时限未给，写出配合关系。',
+            svg: '<svg viewBox="0 0 600 84" xmlns="http://www.w3.org/2000/svg"><g stroke="#102a52" stroke-width="2" fill="none"><circle cx="38" cy="40" r="18" fill="#e8f2ff" stroke="#145de5"/><text x="38" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#145de5" stroke="none">S</text><line x1="56" y1="40" x2="112" y2="40"/><text x="84" y="30" text-anchor="middle" font-size="11" fill="#102a52" stroke="none">6~8 Ω</text><line x1="112" y1="18" x2="112" y2="62" stroke-width="4" stroke="#145de5"/><text x="112" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#145de5" stroke="none">A</text><path d="M112 40H128 M310 40H326"/><rect x="128" y="29" width="24" height="22" rx="3" fill="#fff1f2" stroke="#dc2626"/><text x="140" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" stroke="none">1</text><line x1="152" y1="40" x2="310" y2="40"/><text x="230" y="30" text-anchor="middle" font-size="11" fill="#102a52" stroke="none">AB: 30 km (12 Ω)</text><line x1="310" y1="18" x2="310" y2="62" stroke-width="4" stroke="#145de5"/><text x="310" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#145de5" stroke="none">B</text><rect x="326" y="29" width="24" height="22" rx="3" fill="#fff1f2" stroke="#dc2626"/><text x="338" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" stroke="none">2</text><line x1="350" y1="40" x2="540" y2="40"/><text x="445" y="30" text-anchor="middle" font-size="11" fill="#102a52" stroke="none">BC: 70 km (28 Ω)</text><line x1="540" y1="18" x2="540" y2="62" stroke-width="4" stroke="#145de5"/><text x="540" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#145de5" stroke="none">C</text></g></svg>',
             hint: '严格执行：**整定算最大方式三相短路，校验与最小保护范围算最小方式两相短路（乘 $\\sqrt{3}/2$）**！',
             steps: [
               { title: '步骤 1：保护 1 的 I 段整定与最大/最小保护范围', math: '\\begin{aligned} I_{kB.\\max}^{(3)} &= \\frac{66395.3}{6 + 12} = 3688.6\\text{ A} \\implies I_{\\mathrm{set},1}^I = 1.2\\times 3688.6 = 4426.4\\text{ A}\\ (t^I=0\\text{ s})\\\\ l_{\\max} &= \\frac{66395.3/4426.4 - 6}{0.4} = 22.50\\text{ km}\\ (75.0\\%\\text{ 全长})\\\\ l_{\\min} &= \\frac{(\\sqrt{3}/2)\\times 66395.3/4426.4 - 8}{0.4} = 12.48\\text{ km}\\ (41.6\\% \\ge 15\\%\\ \\checkmark) \\end{aligned}' },
               { title: '步骤 2：保护 1 的 II 段整定（配合下级保护 2 的 I 段）与灵敏度校验', math: '\\begin{aligned} I_{kC.\\max}^{(3)} &= \\frac{66395.3}{6 + 12 + 28} = 1443.4\\text{ A} \\implies I_{\\mathrm{set},2}^I = 1.2\\times 1443.4 = 1732.1\\text{ A}\\\\ I_{\\mathrm{set},1}^{II} &= 1.15\\times 1732.1 = 1991.9\\text{ A}\\ (t^{II} = 0 + 0.5 = 0.5\\text{ s})\\\\ I_{kB.\\min}^{(2)} &= \\frac{\\sqrt{3}}{2}\\cdot\\frac{66395.3}{8 + 12} = 2875.0\\text{ A} \\implies K_{\\mathrm{sen}}^{II} = \\frac{2875.0}{1991.9} = 1.44 \\ge 1.3\\ \\checkmark \\end{aligned}' },
-              { title: '步骤 3：保护 1 的 III 段整定与近/远后备灵敏度校验', math: '\\begin{aligned} I_{\\mathrm{set},1}^{III} &= \\frac{1.2\\times 1.5}{0.85}\\times 250 = 529.4\\text{ A}\\\\ K_{\\mathrm{sen},\\text{近}}^{III} &= \\frac{2875.0}{529.4} = 5.43 \\ge 1.5\\ \\checkmark\\\\ I_{kC.\\min}^{(2)} &= \\frac{\\sqrt{3}}{2}\\cdot\\frac{66395.3}{8 + 12 + 28} = 1197.9\\text{ A} \\implies K_{\\mathrm{sen},\\text{远}}^{III} = \\frac{1197.9}{529.4} = 2.26 \\ge 1.2\\ \\checkmark \\end{aligned}' }
+              { title: '步骤 3：保护 1 的 III 段整定与近/远后备灵敏度校验', math: '\\begin{aligned} I_{\\mathrm{set},1}^{III} &= \\frac{1.2\\times 1.5}{0.85}\\times 250 = 529.4\\text{ A}\\\\ K_{\\mathrm{sen},\\text{近}}^{III} &= \\frac{2875.0}{529.4} = 5.43 \\ge 1.5\\ \\checkmark\\\\ I_{kC.\\min}^{(2)} &= \\frac{\\sqrt{3}}{2}\\cdot\\frac{66395.3}{8 + 12 + 28} = 1197.9\\text{ A} \\implies K_{\\mathrm{sen},\\text{远}}^{III} = \\frac{1197.9}{529.4} = 2.26 \\ge 1.2\\ \\checkmark \\end{aligned}' },
+              { title: '步骤 4：确定 III 段时限的配合条件', content: '在本题单一相邻下级、按定时限过电流保护逐级配合的模型下，应比下级相关保护的最长动作时限大一个时限级差。', math: 't^{\\mathrm{III}}_1=t^{\\mathrm{III}}_2+\\Delta t=t^{\\mathrm{III}}_2+0.5\\text{ s}' }
             ],
-            answer: 'I 段：**$4426.4\\text{ A}$**（$0\\text{ s}$，范围 **$41.6\\%\\sim 75.0\\%$** ✓）；II 段：**$1991.9\\text{ A}$**（$0.5\\text{ s}$，$K_{\\mathrm{sen}}=\\mathbf{1.44}$ ✓）；III 段：**$529.4\\text{ A}$**（近后备 **$5.43$** ✓，远后备 **$2.26$** ✓）。',
-            trap: '==超级易错红线==：1) 算 $I_k^{(3)}$ 时分子一定是**相电压 $U_N/\\sqrt{3}$**（别错代线电压 $115\\text{ kV}$！）；2) 若 II 段灵敏度 $K_{\\mathrm{sen}}^{II} < 1.3$，必须改与**下级 BC 的 II 段配合**，且时限拉长至 $t_{BC}^{II} + \\Delta t$！'
+            answer: 'I 段：**$4426.4\\text{ A}$**（$0\\text{ s}$，范围 **$41.6\\%\\sim 75.0\\%$** ✓）；II 段：**$1991.9\\text{ A}$**（$0.5\\text{ s}$，$K_{\\mathrm{sen}}=\\mathbf{1.44}$ ✓）；III 段：**$529.4\\text{ A}$**（近后备 **$5.43$** ✓，远后备 **$2.26$** ✓）。 III 段时限为 $t^{\\mathrm{III}}_2+0.5\\text{ s}$，缺少下级时限，无法唯一确定秒数。',
+            trap: '本题给出的 0.5 s 是时限级差。若 II 段灵敏度不足，可考虑改与下级 II 段配合，并重新校验时限、选择性和灵敏度。'
           }
         ],
         pitfalls: [
@@ -481,10 +482,10 @@ window.EE_CHAPTERS.push(
             problem: '为什么在 $90^\\circ$ 接线中，当保护正出口发生 **A-B 两相金属性短路**时，A 相和 B 相方向元件**不会发生电压死区**？而**三相金属性短路**却会出现死区？',
             hint: '紧扣 A 相方向元件接入的是 **$\\dot{U}_{BC}$**（包含未故障的 C 相！）。',
             steps: [
-              { title: '步骤 1：A-B 两相金属性短路检验', content: '虽然故障点 $\\dot{U}_{AB} = 0$，但 A 相方向元件接的是 **$\\dot{U}_{BC}$**（C 相未故障，电压仍高！）、B 相方向元件接的是 **$\\dot{U}_{CA}$**（同样非零！），故两元件均有充足电压驱动功率方向判别，**彻底消除两相短路死区**！' },
-              { title: '步骤 2：出口三相金属性短路检验', content: '出口三相全接地/短路时 $\\dot{U}_A = \\dot{U}_B = \\dot{U}_C = 0$，三个线电压 **$\\dot{U}_{AB} = \\dot{U}_{BC} = \\dot{U}_{CA} = 0$**，常规方向继电器失去极化电压导致**出现电压死区**（微机保护采用**故障前记忆电压**彻底解决！）。' }
+              { title: '步骤 1：A-B 两相金属性短路检验', content: '出口 A、B 两相短接时，$\\dot U_A=\\dot U_B$，故 $\\dot U_{AB}=0$。C 相未短接，故 $\\dot U_{BC}=-\\dot U_{CA}\\ne0$。A、B 相方向元件分别取这两个线电压，仍有极化电压。' },
+              { title: '步骤 2：出口三相金属性短路检验', content: '三相金属性短路使三相故障点电位相等，即 $\\dot U_{AB}=\\dot U_{BC}=\\dot U_{CA}=0$。这并不要求短路点同时接地。仅使用当前线电压的方向元件失去极化量，形成电压死区。' }
             ],
-            answer: '$90^\\circ$ 接线引入非故障相线电压消除了**两相短路死区**；出口**三相短路**仍存在死区，须依靠故障前记忆电压或后备保护切除。',
+            answer: '90° 接线使出口两相短路的故障相元件仍有极化电压。出口三相金属性短路时三个线电压都为零，需结合记忆极化等措施，注意记忆电压的有效时间。',
             trap: '==易错红线==：千万别把 A 相方向元件配成 $\\dot{U}_{AB}$——那是错的！必须是跨相配 **$\\dot{U}_{BC}$**！'
           }
         ],
@@ -524,14 +525,14 @@ window.EE_CHAPTERS.push(
             id: 'ex-10-3',
             title: '例题 10.3 · 单侧辐射网重合闸前加速 vs 后加速动作时序对比',
             tag: '分析例题 · 进阶常考',
-            problem: '辐射网络 S—A（总开关，带 $t^{III}=1.0\\text{ s}$）—B（分支开关，带 $t^{III}=0.5\\text{ s}$）—C，若 B—C 末端发生**永久性相间短路**，分别写出采用**前加速**与**后加速**时断路器的逐步动作序列。',
+            problem: '辐射网络 S—A（总开关，带 $t^{III}=1.0\\text{ s}$）—B（分支开关，带 $t^{III}=0.5\\text{ s}$）—C，若 B—C 末端发生**永久性相间短路**，分别写出采用**前加速**与**后加速**时断路器的逐步动作序列。 假定两种方案分别采用一次重合闸，前加速时仅 A 重合，后加速时由 B 重合，忽略断路器机械动作时间。',
             hint: '紧扣口诀：“前加速抢跳后延时，后加速选跳后瞬跳”。',
             steps: [
-              { title: '步骤 1：采用前加速方式时', content: '① 保护瞬间无选择性抢跳 **A 处总开关**（全线暂失压）→ ② A 自动重合于永久故障 → ③ 闭锁重合闸与前加速，改为按常规选择性延时跳闸：**$0.5\\text{ s}$ 后 B 开关跳闸隔离故障**，A 保持供电！' },
-              { title: '步骤 2：采用后加速方式时', content: '① B 处保护经正常延时 **$0.5\\text{ s}$ 选择性跳 B 开关**（A 上健康负荷无停电感知）→ ② B 自动重合于永久故障 → ③ 后加速接点接通，**$0\\text{ s}$ 瞬时再次跳开 B 开关并永久闭锁**！' }
+              { title: '步骤 1：采用前加速方式时', content: 'A 无选择性快速跳闸，其下游短时失电。A 重合后故障仍在，前加速退出，B 经 0.5 s 选择性跳闸。A 的 1.0 s 时限未到，A 保持合闸。' },
+              { title: '步骤 2：采用后加速方式时', content: 'B 经 0.5 s 选择性跳闸。B 重合于永久故障后，后加速使 B 再次跳闸，不附加整定延时。本轮重合次数用完，B 保持分闸。' }
             ],
-            answer: '前加速首次瞬切导致全网闪停、永久故障二次切仍需 $0.5\\text{ s}$；后加速保证健康用户零停电感知，且二次切为 $0\\text{ s}$ 瞬跳。',
-            trap: '==易错红线==：电缆线路故障几乎 $100\\%$ 为**永久性绝缘击穿**，盲目重合不仅不能成功，反而会二次冲击扩大烧毁范围，故纯电缆出线一般**禁用重合闸**！'
+            answer: '**前加速**先跳 A，A 重合后由 B 延时切除故障。**后加速**两次都跳 B，第二次不附加整定延时。A 不跳闸，但非故障支路仍可能发生电压暂降。',
+            trap: '0 s 指无额外整定延时，保护判别、断路器分闸和熄弧仍需时间。重合闸是否投入应由线路性质及保护配置确定。'
           }
         ],
         pitfalls: [
@@ -633,23 +634,23 @@ window.EE_CHAPTERS.push(
               { title: '步骤 1：断路器首次合闸于永久故障', content: '合闸线圈 HQ 得电合上断路器 QF；但因线路存在永久短路，继电保护瞬时动作闭合跳闸触点。' },
               { title: '步骤 2：保护跳闸瞬间启动 TBJ', content: '跳闸电流流经 **跳闸线圈 TQ** 及串联的 **防跳电流线圈 $\\mathrm{TBJ}_I$** → 断路器 QF 迅速分闸的同时，**$\\mathrm{TBJ}$ 立即动作**！' },
               { title: '步骤 3：TBJ 电压自保持并彻底封死合闸回路', content: 'TBJ 动作后：① 其**常开接点闭合**，把 **$\\mathrm{TBJ}_U$ 电压线圈**接在仍粘连的合闸正负电源之间实现**长期自保持**；② 其**串联在合闸线圈 HQ 回路里的常闭接点强行断开**，彻底阻断合闸脉冲，即使手合接点粘连死，HQ 也再无电流，**成功杜绝二次合闸跳跃**！' },
-              { title: '步骤 4：故障排除与复归', content: '直到值班员松开或修复粘连的合闸接点，$\\mathrm{TBJ}_U$ 失电复归，控制回路方才恢复待命。' }
+              { title: '步骤 4：故障排除与复归', content: '只有合闸命令实际消失，电压线圈才失电复归。若触点粘连，仅松开手柄不能保证回路复归。' }
             ],
-            answer: 'TBJ 通过 **“跳闸电流启动 $\\to$ 电压线圈自保持 $\\to$ 常闭接点断开合闸线圈 HQ”** 的闭环时序彻底阻止跳跃，保护断路器免于爆裂烧毁。',
+            answer: '在题设防跳接线中，跳闸电流启动 TBJ，持续的合闸命令使电压线圈自保持，串入合闸支路的常闭触点断开，从而阻止同一命令引起反复合闸。',
             trap: '==易错红线==：为什么 **$\\mathrm{TBJ}$ 的电压线圈必须接在合闸回路之后**而不是一直挂在直流母线上？就是为了只有在“**合闸命令卡死未撤除**”期间才自保持；一旦合闸脉冲撤除，TBJ 必须自动复归！'
           },
           {
             id: 'ex-11-2',
             title: '例题 11.2 · 红绿灯监视断线故障排查题',
             tag: '分析例题 · 现场实用',
-            problem: '运行值班员巡视发现某处于**合闸运行状态**的 $110\\text{ kV}$ 出线断路器控制屏上：**红灯与绿灯同时熄灭**！试分析最可能是什么故障原因，以及是否危及保护跳闸？',
-            hint: '合闸时红灯本应亮着（由正极→红灯→限流电阻→QF 常开→跳闸线圈 TQ→负极构成回路！）。',
+            problem: '运行值班员巡视发现某处于**合闸运行状态**的 $110\\text{ kV}$ 出线断路器控制屏上：**红灯与绿灯同时熄灭**！试分析最可能是什么故障原因，以及是否危及保护跳闸？ 按传统红灯监视跳闸回路、绿灯监视合闸回路的接线分析。',
+            hint: '先判断两盏灯在合位时各应处于什么状态，再区分指示支路和实际跳闸通路。',
             steps: [
-              { title: '步骤 1：梳理合闸状态下的红灯回路', content: '红灯同时串接着**控制电源、红灯灯泡、跳闸回路保险/空开、跳闸线圈 TQ 及 QF 常开辅助接点**。' },
-              { title: '步骤 2：逐一排查断线隐患', content: '若绿灯也灭且红灯灭，优先排查：① **控制电源直流空开跳闸/失电**（全回路断电，**极危险，保护无法跳闸！**）；② **红灯灯泡本身烧毁**；③ **跳闸线圈 TQ 断线或辅助接点 QF 接触不良**（同样会导致保护拒动！）。' }
+              { title: '步骤 1：梳理合闸状态下的红灯回路', content: '合位时，常开辅助触点闭合，红灯经限流电阻、辅助触点和跳闸线圈形成小电流监视回路。正常状态为红灯亮、绿灯灭。因此本题新增的异常是红灯熄灭。' },
+              { title: '步骤 2：区分指示故障与跳闸通路故障', content: '若仅红灯或其专用限流支路断开，保护跳闸通路可能仍完好。若共用直流电源失电、跳闸线圈断线或共用辅助触点异常，则相应跳闸回路可能失效。' }
             ],
-            answer: '必须**立即按一级紧急缺陷处理**！先查控制直流电源空开与电压，再查灯泡与跳闸回路导通性——因为合闸时红灯熄灭极可能意味着 **“跳闸回路已断线，发生故障时断路器拒动”**！',
-            trap: '==安全红线==：发现合闸红灯不亮，绝不能随意当成“只是坏了个小灯泡”拖着不查！'
+            answer: '**仅凭两灯均灭不能断定故障点，也不能判定保护一定拒动。** 应视为跳闸能力待确认的异常，及时报告并由有资质人员按现场规程核查独立位置指示、回路监视告警和直流电源状态。',
+            trap: '不能把指示灯熄灭直接等同于断路器分闸，也不能仅凭灯色给缺陷定级。'
           }
         ],
         pitfalls: [

@@ -167,29 +167,15 @@ window.EE_CHAPTERS.push(
             id: 'ex-1-1',
             title: '例题 1.1 · 电能质量指标越限与 THD 计算',
             tag: '计算例题 · 基础必会',
-            problem: '某大容量互联电网中，一条 $10\\text{ kV}$ 配电母线实测运行电压为 $9.2\\text{ kV}$，某时段又升至 $10.6\\text{ kV}$，系统频率为 $49.75\\text{ Hz}$。此外测得某 $10\\text{ kV}$ 节点基波相电压 $U_1 = 5.77\\text{ kV}$，5 次谐波 $U_5 = 0.20\\text{ kV}$，7 次谐波 $U_7 = 0.14\\text{ kV}$。请判定电压偏差、频率偏差及谐波畸变率是否合格。',
+            problem: '某大容量互联电网中，一条 $10\\text{ kV}$ 配电母线实测运行电压为 $9.2\\text{ kV}$，某时段又升至 $10.6\\text{ kV}$，系统频率为 $49.75\\text{ Hz}$。此外测得某 $10\\text{ kV}$ 节点基波相电压 $U_1 = 5.77\\text{ kV}$，5 次谐波 $U_5 = 0.20\\text{ kV}$，7 次谐波 $U_7 = 0.14\\text{ kV}$。假设其余各次谐波忽略不计，按题给测值与限值直接比较，不作供电质量统计评价。请判定电压偏差、频率偏差及谐波畸变率是否合格。',
             hint: '先套用**偏差公式**并与国标限值逐一比对（注意 $10\\text{ kV}$ 属 $20\\text{ kV}$ 及以下，允许 $\\pm 7\\%$；大容量电网频率允许 $\\pm 0.2\\text{ Hz}$；$10\\text{ kV}$ 公网 $\\mathrm{THD}_u \\le 4.0\\%$）。',
             steps: [
-              {
-                title: '步骤 1：核算两时刻电压偏差',
-                content: '$10\\text{ kV}$ 三相供电允许电压偏差为 ==$\\pm 7\\%$==。',
-                math: '\\Delta U_1\\% = \\frac{9.2 - 10}{10}\\times 100\\% = -8.0\\% \\quad (\\text{越限！低于 }-7\\%)'
-              },
-              {
-                title: '步骤 2：核算另一时刻电压偏差',
-                math: '\\Delta U_2\\% = \\frac{10.6 - 10}{10}\\times 100\\% = +6.0\\% \\quad (\\text{合格，在 }\\pm 7\\%\\text{ 内})'
-              },
-              {
-                title: '步骤 3：核算频率偏差',
-                content: '大容量系统允许偏差为 ==$\\pm 0.2\\text{ Hz}$==。',
-                math: '\\Delta f = 49.75 - 50 = -0.25\\text{ Hz} \\quad (\\text{越限！})'
-              },
-              {
-                title: '步骤 4：计算电压总谐波畸变率 THD',
-                math: '\\mathrm{THD}_u = \\frac{\\sqrt{0.20^2 + 0.14^2}}{5.77}\\times 100\\% = \\frac{\\sqrt{0.0596}}{5.77}\\times 100\\% = \\frac{0.2441}{5.77}\\times 100\\% \\approx 4.23\\%'
-              }
+              { title: '步骤 1：核算低电压时刻的偏差', content: '$10\\text{ kV}$ 三相供电允许电压偏差为 ==$\\pm 7\\%$==。', math: '\\Delta U_1\\% = \\frac{9.2 - 10}{10}\\times 100\\% = -8.0\\% \\quad (\\text{越限！低于 }-7\\%)' },
+              { title: '步骤 2：核算另一时刻电压偏差', math: '\\Delta U_2\\% = \\frac{10.6 - 10}{10}\\times 100\\% = +6.0\\% \\quad (\\text{合格，在 }\\pm 7\\%\\text{ 内})' },
+              { title: '步骤 3：核算频率偏差', content: '大容量系统允许偏差为 ==$\\pm 0.2\\text{ Hz}$==。', math: '\\Delta f = 49.75 - 50 = -0.25\\text{ Hz} \\quad (\\text{越限！})' },
+              { title: '步骤 4：计算电压总谐波畸变率 THD', math: '\\mathrm{THD}_u = \\frac{\\sqrt{0.20^2 + 0.14^2}}{5.77}\\times 100\\% = \\frac{\\sqrt{0.0596}}{5.77}\\times 100\\% = \\frac{0.2441}{5.77}\\times 100\\% \\approx 4.23\\%' }
             ],
-            answer: '低谷时刻电压偏差 **$-8.0\\%$（不合格）**，高电压时刻 **$+6.0\\%$（合格）**；频率偏差 **$-0.25\\text{ Hz}$（不合格）**；$10\\text{ kV}$ 节点 $\\mathrm{THD}_u = \\mathbf{4.23\\%}$（超过 $4.0\\%$ 限值，**不合格**）。',
+            answer: '低电压时刻电压偏差 **$-8.0\\%$（不合格）**，高电压时刻 **$+6.0\\%$（合格）**；频率偏差 **$-0.25\\text{ Hz}$（不合格）**；$10\\text{ kV}$ 节点 $\\mathrm{THD}_u = \\mathbf{4.23\\%}$（超过 $4.0\\%$ 限值，**不合格**）。',
             trap: '==易错红线==：若该题改为**单相 $220\\text{ V}$** 用户，下限是 **$-10\\%$** 而不是 $-7\\%$！且计算 $\\mathrm{THD}_u$ 时分母是基波 $U_1$，切勿先加上谐波平方。'
           }
         ],
@@ -248,7 +234,7 @@ window.EE_CHAPTERS.push(
             id: 'ex-1-2',
             title: '例题 1.2 · 多级电网发电机与变压器额定电压全确定（考研必考大题）',
             tag: '计算例题 · 高频必考',
-            problem: '如图所示电力系统，发电机 G 经升压变压器 $T_1$ 送至 $220\\text{ kV}$ 输电线路，再经降压变压器 $T_2$ 降至 $35\\text{ kV}$ 线路，最后经降压变压器 $T_3$ 经较长 $10\\text{ kV}$ 线路向厂用 $10\\text{ kV}$ 高压电动机 M 供电。试确定发电机 G 及三台变压器 $T_1, T_2, T_3$ 各绕组的额定电压与标准变比。',
+            problem: '如图所示电力系统，发电机 G 经升压变压器 $T_1$ 送至 $220\\text{ kV}$ 输电线路，再经降压变压器 $T_2$ 降至 $35\\text{ kV}$ 线路，最后经降压变压器 $T_3$ 经较长 $10\\text{ kV}$ 线路向厂用 $10\\text{ kV}$ 高压电动机 M 供电。试确定发电机 G 及三台变压器 $T_1, T_2, T_3$ 各绕组的额定电压与标准变比。 已知发电机侧对应 $10\\text{ kV}$ 电网，按发电机高 $5\\%$、向线路送电的二次侧高 $10\\%$ 的教材简化规则，变比取一次额定电压除以二次额定电压。',
             svg: '<svg viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg"><g stroke="#102a52" stroke-width="2" fill="none"><circle cx="46" cy="60" r="22" fill="#e8f2ff" stroke="#145de5"/><text x="46" y="65" text-anchor="middle" font-size="15" font-weight="700" fill="#145de5" stroke="none">G</text><line x1="68" y1="60" x2="112" y2="60"/><circle cx="130" cy="60" r="18" fill="#fff"/><circle cx="152" cy="60" r="18" fill="#fff"/><text x="141" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#c81e1e" stroke="none">T1 升压</text><line x1="170" y1="60" x2="275" y2="60" stroke="#145de5" stroke-width="3"/><text x="222" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#145de5" stroke="none">220 kV</text><circle cx="293" cy="60" r="18" fill="#fff"/><circle cx="315" cy="60" r="18" fill="#fff"/><text x="304" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#c81e1e" stroke="none">T2 降压</text><line x1="333" y1="60" x2="430" y2="60" stroke="#145de5" stroke-width="3"/><text x="382" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#145de5" stroke="none">35 kV</text><circle cx="448" cy="60" r="18" fill="#fff"/><circle cx="470" cy="60" r="18" fill="#fff"/><text x="459" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#c81e1e" stroke="none">T3 降压</text><line x1="488" y1="60" x2="572" y2="60" stroke="#145de5" stroke-width="3"/><text x="530" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#145de5" stroke="none">10 kV(长线)</text><circle cx="594" cy="60" r="22" fill="#fff1f2" stroke="#c81e1e"/><text x="594" y="65" text-anchor="middle" font-size="15" font-weight="700" fill="#c81e1e" stroke="none">M</text></g></svg>',
             hint: '顺着**潮流方向（G→M）**逐台判定：**电源端（发电机/二次侧）高于电网**，**受电端（一次侧）等于所接元件**（直连发电机除外）。',
             steps: [
@@ -347,7 +333,7 @@ window.EE_CHAPTERS.push(
             id: 'ex-1-3',
             title: '例题 1.3 · 降压变压器无励磁分接头档位计算',
             tag: '计算例题 · 必考经典',
-            problem: '一台 $110/10.5\\text{ kV}$ 降压变压器，高压侧设有 $110\\text{ kV}\\pm 2\\times 2.5\\%$ 五档无励磁分接头。已知高压侧运行电压为 $106\\text{ kV}$，变压器满载内部压降为 $\\Delta U_T = 0.4\\text{ kV}$，希望低压母线电压尽量接近 $10.3\\text{ kV}$。请选择最合适的分接头档位并校验实际低压母线电压。',
+            problem: '一台 $110/10.5\\text{ kV}$ 降压变压器，高压侧设有 $110\\text{ kV}\\pm 2\\times 2.5\\%$ 五档无励磁分接头。已知高压侧运行电压为 $106\\text{ kV}$，变压器满载内部压降（已折算至低压侧）为 $\\Delta U_T = 0.4\\text{ kV}$，希望低压母线电压尽量接近 $10.3\\text{ kV}$。请选择最合适的分接头档位并校验实际低压母线电压。',
             hint: '先反求**理想高压分接头电压 $U_{1t}^{\\ast}$**，再选最接近的标准档位，最后代回校验实际 $U_2$。',
             steps: [
               {
@@ -524,7 +510,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 3：比较 $1200\\text{ km}$ 处总费用', math: 'C_{\\mathrm{AC}}(1200) = 200 + 3360 = 3560, \\qquad C_{\\mathrm{DC}}(1200) = 1100 + 1920 = 3020' }
             ],
             answer: '经济等价距离 $L_{\\mathrm{eq}} = \\mathbf{750\\text{ km}}$；因 $1200\\text{ km} > 750\\text{ km}$，应优先选用**高压直流输电（HVDC）**方案，可节省 $540$ 单位投资。',
-            trap: '==易错红线==：海底电缆虽然短至 $30\\sim 50\\text{ km}$，但因交流电缆**对地分布电容极大**导致充电无功电流吃满载流量，也必须优先用直流！'
+            trap: '**适用条件**：两种方案须按同一容量、同一费用口径比较。海缆的充电电流会影响经济等价距离，不能只凭固定公里数选型。'
           }
         ],
         pitfalls: [
@@ -601,7 +587,7 @@ window.EE_CHAPTERS.push(
               { title: '步骤 3：求年最大负荷利用小时数 $T_{\\max}$', math: 'T_{\\max} = 365 \\times \\frac{W}{P_{\\max}} = 8760 \\times k_m = 8760 \\times 0.70 = 6132\\text{ h}' }
             ],
             answer: '$W = \\mathbf{1680\\text{ MW}\\cdot\\text{h}}$，$P_{\\mathrm{av}} = \\mathbf{70\\text{ MW}}$，$k_m = \\mathbf{0.70}$，$\\alpha = \\mathbf{0.40}$，$\\Delta P = \\mathbf{60\\text{ MW}}$，$T_{\\max} = \\mathbf{6132\\text{ h}}$。',
-            trap: '==易错红线==：求 $T_{\\max}$ 时分母是最大负荷 **$P_{\\max}$**，绝不是平均负荷 $P_{\\mathrm{av}}$！且 $T_{\\max}$ 单位是小时（$\\text{h}$），一定 $\\le 8760\\text{ h}$。'
+            trap: '年最大负荷利用小时数等于年电量除以年最大负荷。本题取平年 365 天，故 $T_{\\max}\\le8760\\text{ h}$。'
           }
         ],
         pitfalls: [
