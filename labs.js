@@ -151,6 +151,9 @@
         rstRow.appendChild(rstBtn); ctrl.appendChild(rstRow);
 
         function draw() {
+          const label = st.mode === 'stepup' ? '一次侧运行电压（发电机侧）' : '高压侧运行电压';
+          slU1.input.previousElementSibling.textContent = label;
+          slU1.input.setAttribute('aria-label', label);
           const UN = Number(st.level);
           const lowMap = { 10: 0.38, 35: 10, 110: 10, 220: 35, 330: 110, 500: 220 };
           const Ulow = lowMap[UN];
@@ -242,7 +245,12 @@
           draw();
         });
         const slIC = addSlider(ctrl, { label: '单相对地电容电流 I_C', min: 2, max: 30, step: 0.5, value: st.ic, dec: 1, unit: ' A' }, v => { st.ic = v; draw(); });
-        const slNu = addSlider(ctrl, { label: '脱谐度 ν (负=过补偿)', min: -25, max: 25, step: 1, value: st.nu, dec: 0, unit: '%' }, v => { st.nu = v; draw(); });
+        const slNu = addSlider(ctrl, { label: '脱谐度 ν (负=过补偿)', min: -25, max: 25, step: 1, value: st.nu, dec: 0, unit: '%' }, v => { st.nu = v;
+          if (st.mode.startsWith('arc_')) {
+            st.mode = v < 0 ? 'arc_over' : v > 0 ? 'arc_under' : 'arc_full';
+            selMode.value = st.mode;
+          }
+          draw(); });
         const status = makeEl('div', 'lab-status');
         ctrl.appendChild(status);
         const rstRow = makeEl('div', 'lab-reset-row');
@@ -258,33 +266,37 @@
           const ctx = setupCanvas(canvas, 640, 360);
           drawGrid(ctx, 20, 20, 600, 320, 12, 8);
           const Id = 3 * st.ic;
-          let unRe = -1, unIm = 0, faultDesc = '', resCurrent = Id, vMult = Math.sqrt(3), badge = '', isWarn = false, isOk = false;
+          const given = ['solid', 'resistor'].includes(st.mode);
+          slIC.input.disabled = given;
+          slNu.input.disabled = !st.mode.startsWith('arc_');
+          scope.querySelector('.lab-caption').textContent = given
+            ? 'A 相在故障点金属性接地，电压为零。虚线为故障前相量，实线为健全相对地电压。位移与电流均为教学给定值，未作序网求解。'
+            : 'A 相金属性接地，故障点电压为零。虚线为故障前相量，实线为健全相对地电压。忽略线路压降与有功残流。';
+          let shift = 1, faultDesc = '', resCurrent = Id, badge = '', isWarn = false, isOk = false;
           if (st.mode === 'isolated') {
-            badge = '不接地'; faultDesc = '非故障相升至 √3 倍线电压，线电压仍对称，可带故障运行 1~2 h（若 Id ≤ 限值）。';
-            isWarn = Id > 30;
+            badge = '不接地';
+            faultDesc = 'A 相对地电压为零。B、C 相对地电压升至原相电压的 √3 倍，即线电压。三相线电压仍对称。';
+
           } else if (st.mode.startsWith('arc_')) {
             const nu = st.nu / 100;
             const IL = (1 - nu) * Id;
             resCurrent = Math.abs(Id - IL);
             badge = nu < 0 ? `过补偿 ν=${st.nu}%` : (nu === 0 ? '全补偿 危险' : `欠补偿 ν=+${st.nu}%`);
-            isOk = nu <= -5 && nu >= -12;
             isWarn = nu >= 0;
-            faultDesc = nu === 0
-              ? '⚠ 严禁全补偿！容易激发串联谐振过电压，烧毁绝缘与 PT。'
-              : (nu > 0
-                ? '⚠ 欠补偿有风险：跳开部分线路导致电容减小，可能滑入 ν=0 谐振区！'
-                : `✓ 推荐过补偿：补偿感性电流 ${fmt(IL, 1)} A，残流仅 ${fmt(resCurrent, 1)} A，电弧易自熄。`);
+            faultDesc = nu === 0 ? '全补偿时理想残流为零，实际系统需防范谐振过电压。'
+              : (nu > 0 ? '欠补偿时残流呈容性。线路退出后电容减小，可能接近全补偿。'
+                : `过补偿时残流呈感性。线圈电流 ${fmt(IL, 1)} A，残流 ${fmt(resCurrent, 1)} A。`);
           } else if (st.mode === 'solid') {
-            unRe = -0.05; unIm = 0; vMult = 1.05; resCurrent = 3500;
-            badge = '直接接地 (110kV+)';
-            faultDesc = '✓ 单相接地即短路（数 kA），必须瞬时跳闸；非故障相电压几乎不升高，大幅降低绝缘造价！';
-            isOk = true;
+            shift = 0;
+            resCurrent = 3500;
+
+            badge = '直接接地';
+            faultDesc = '理想直接接地示例取中性点电位为零，健全相电压保持原相电压。短路电流示例为 3500 A。';
           } else {
-            unRe = -0.42; unIm = 0.25; vMult = Math.hypot(Math.cos(rad(-120)) + unRe, Math.sin(rad(-120)) + unIm);
+            shift = 0.42;
             resCurrent = 400;
             badge = '经电阻接地';
-            faultDesc = '电阻抑制弧光接地过电压并限制故障电流至数百安，常配合零序保护快速跳闸（城市电缆网）。';
-            isOk = true;
+            faultDesc = '示例取中性点沿 A 相电势反向偏移 0.42 Uφ，接地电流为 400 A。实际值取决于接地电阻及系统阻抗。';
           }
 
           // Center drawing at left-center
@@ -292,10 +304,9 @@
           const pA = [cx, cy - R]; // 90 deg up
           const pB = [cx + R * Math.cos(rad(-30)), cy - R * Math.sin(rad(-30))]; // -30 deg
           const pC = [cx + R * Math.cos(rad(210)), cy - R * Math.sin(rad(210))]; // 210 deg
-          // Shift ground point toward A along A direction!
-          const shift = -unRe; // 0..1 toward A
-          const gx = cx + shift * (pA[0] - cx) + unIm * R * 0.5;
-          const gy = cy + shift * (pA[1] - cy);
+          // Idealized healthy-phase EMFs relative to N, with U_N = −shift × E_A.
+          const gx = cx, gy = cy - shift * R;
+          const vMult = Math.hypot(pB[0] - gx, pB[1] - gy) / R;
 
           // Healthy dashed triad
           ctx.save();
@@ -311,7 +322,8 @@
           ctx.restore();
 
           // Faulted phase vectors from new ground g -> A, B, C
-          drawArrow(ctx, gx, gy, ...pA, '#fb7185', 2.4);
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath(); ctx.arc(gx, gy, 4, 0, Math.PI * 2); ctx.fill();
           drawArrow(ctx, gx, gy, ...pB, '#4ade80', 2.8);
           drawArrow(ctx, gx, gy, ...pC, '#60a5fa', 2.8);
           if (Math.hypot(gx - cx, gy - cy) > 4) {
@@ -320,21 +332,21 @@
 
           // Labels
           ctx.fillStyle = '#fff'; ctx.font = 'bold 14px "Microsoft YaHei",sans-serif';
-          ctx.fillText('A', pA[0] - 5, pA[1] - 10);
+          if (given) ctx.fillText('故障前 A', pA[0] - 28, pA[1] - 10);
           ctx.fillText('B', pB[0] + 10, pB[1] + 5);
           ctx.fillText('C', pC[0] - 20, pC[1] + 5);
           ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px Consolas,monospace';
           ctx.fillText('N', cx + 8, cy + 5);
           ctx.fillStyle = '#fda4af';
-          ctx.fillText('地 (G)', gx - 48, gy - 6);
+          ctx.fillText('A 接地 · 0 V', gx - 94, gy - 6);
           ctx.fillStyle = '#cbd5e1'; ctx.font = '12px "Microsoft YaHei",sans-serif';
           ctx.fillText(`非故障相对地电压 ≈ ${fmt(vMult, 2)} Uφ`, 34, 42);
-          ctx.fillText('绿=B 相  蓝=C 相  红=A 相(故障)  黄虚线=中性点位移 Ů_N', 34, 336);
+          ctx.fillText('绿 B 相    蓝 C 相    红点 A 相接地点    黄虚线 中性点位移', 34, 336);
 
           scope.querySelector('#ntBadge').textContent = badge;
           setMetrics(scope.querySelector('#ntMetrics'), [
-            { k: '总电容电流 3I_C', v: `${fmt(Id, 1)} A` },
-            { k: '故障点残流/电流', v: resCurrent >= 100 ? `~${fmt(resCurrent, 0)} A` : `${fmt(resCurrent, 1)} A`, cls: resCurrent > 1000 ? 'bad' : (resCurrent < 10 ? 'good' : '') },
+            given ? { k: '中性点位移幅值（示例）', v: fmt(shift, 2) + ' Uφ' } : { k: '总电容电流 3I_C', v: `${fmt(Id, 1)} A` },
+            { k: given ? '故障电流（示例）' : '故障点残流/电流', v: resCurrent >= 100 ? `~${fmt(resCurrent, 0)} A` : `${fmt(resCurrent, 1)} A`, cls: resCurrent > 1000 ? 'bad' : (resCurrent < 10 ? 'good' : '') },
             { k: '非故障相电压倍数', v: `${fmt(vMult, 2)} × Uφ`, cls: vMult > 1.3 ? 'bad' : 'good' },
             { k: '脱谐度 ν', v: st.mode.startsWith('arc_') ? `${st.nu >= 0 ? '+' : ''}${st.nu}%` : '—' }
           ]);
@@ -368,7 +380,7 @@
         const slU = addSlider(ctrl, { label: '末端电压 U₂', min: 95, max: 121, step: 0.5, value: st.u2, dec: 1, unit: ' kV' }, v => { st.u2 = v; draw(); });
         const slL = addSlider(ctrl, { label: '线路长度 L', min: 10, max: 200, step: 5, value: st.len, dec: 0, unit: ' km' }, v => { st.len = v; draw(); });
         const slR = addSlider(ctrl, { label: '单位电阻 r₁', min: 0.05, max: 0.40, step: 0.005, value: st.r1, dec: 3, unit: ' Ω/km' }, v => { st.r1 = v; draw(); });
-        const slX = addSlider(ctrl, { label: '单位电抗 x₁', min: 0.25, max: 0.48, step: 0.005, value: st.x1, dec: 3, unit: ' Ω/km' }, v => { st.x1 = v; draw(); });
+        const slX = addSlider(ctrl, { label: '单位电抗 x₁', min: 0.25, max: 0.48, step: 0.001, value: st.x1, dec: 3, unit: ' Ω/km' }, v => { st.x1 = v; draw(); });
         const slB = addSlider(ctrl, { label: '单位电纳 b₁', min: 1.5, max: 4.5, step: 0.05, value: st.b1, dec: 2, unit: ' μS/km' }, v => { st.b1 = v; draw(); });
         const status = makeEl('div', 'lab-status');
         ctrl.appendChild(status);
@@ -440,7 +452,7 @@
     shortcircuit: {
       title: '短路瞬态波形 & 四种短路类型对比仿真台',
       tag: '双模式 Canvas',
-      desc: '左栏看三相短路全电流与 t=0.01 s 冲击峰值 i_sh；右栏调 X₀ 看单相接地如何反超三相短路！',
+      desc: '左栏看三相短路全电流与 半周期冲击电流估算值 i_sh；右栏调 X₀ 看单相接地如何反超三相短路！',
       mount(root, ctxInfo) {
         let mode = ctxInfo && ctxInfo.secId === '6.10' ? 'asym' : 'wave';
         const st = { ipm: 10, ta: 0.05, alpha: 0, x1: 0.25, x2: 0.25, x0: 0.40 };
@@ -450,7 +462,7 @@
         scope.innerHTML = `<div class="scope-head"><h3 id="scHead">无限大电源三相短路全电流波形</h3><span class="scope-badge" id="scBadge">t = 0 ~ 0.12 s</span></div>
           <canvas class="lab-canvas" id="scCanvas" width="640" height="330"></canvas>
           <div class="lab-metrics" id="scMetrics"></div>
-          <div class="lab-caption" id="scCap">红点标出最严重冲击时刻 t = 0.01 s（半个工频周期）。</div>`;
+          <div class="lab-caption" id="scCap">红点标出半周期采样时刻 t = 0.01 s（半个工频周期）。</div>`;
         grid.append(ctrl, scope);
         root.appendChild(grid);
 
@@ -502,7 +514,7 @@
           if (mode === 'wave') {
             scope.querySelector('#scHead').textContent = '无限大电源三相短路全电流波形';
             scope.querySelector('#scBadge').textContent = `α = ${st.alpha}° · Ta = ${fmt(st.ta, 3)} s`;
-            scope.querySelector('#scCap').textContent = '黄实线=全电流 i_k(t)  蓝虚线=周期分量 i_p(t)  绿实线=直流分量 i_ap(t)  红点=t=0.01 s 峰值。';
+            scope.querySelector('#scCap').textContent = '黄实线=全电流 i_k(t)  蓝虚线=周期分量 i_p(t)  绿实线=直流分量 i_ap(t)  红点为 t=0.01 s 采样值。';
             const Im = Math.SQRT2 * st.ipm;
             const kshMax = 1 + Math.exp(-0.01 / st.ta);
             const ishTheory = Math.SQRT2 * kshMax * st.ipm;
@@ -565,12 +577,12 @@
             ]);
             status.className = 'lab-status ' + (st.alpha === 0 ? 'warn' : 'ok');
             status.textContent = st.alpha === 0
-              ? `⚠ α = 0° 为电压过零瞬间短路，激发出最大直流分量，t=0.01 s 达到理论极限冲击电流 i_sh = ${fmt(ishTheory, 2)} kA！`
+              ? `⚠ α = 0° 为电压过零瞬间短路，激发出最大直流分量，按半周期 t=0.01 s 估算冲击电流 i_sh = ${fmt(ishTheory, 2)} kA！`
               : `当前初相角 α = ${st.alpha}° 直流分量减小（α = 90° 时纯正弦零直流冲击！）。`;
           } else {
             scope.querySelector('#scHead').textContent = '四种短路故障相电流标幺值对比（E*=1.0）';
             scope.querySelector('#scBadge').textContent = `X₀/X₁ = ${fmt(st.x0 / st.x1, 2)}`;
-            scope.querySelector('#scCap').textContent = '把零序电抗 X₀* 拖到小于 X₁*，直观观察单相接地短路 f⁽¹⁾ 如何反超三相短路 f⁽³⁾！';
+            scope.querySelector('#scCap').textContent = '单相接地电流超过三相短路电流的条件是 X₀ < 2X₁ − X₂。仅当 X₂ = X₁ 时可简化为 X₀ < X₁。柱图比较故障相电流，3I₀ 为两相接地时的入地电流。';
             const If3 = 1 / st.x1;
             const If1 = 3 / (st.x1 + st.x2 + st.x0);
             const If2 = Math.sqrt(3) / (st.x1 + st.x2);
@@ -598,17 +610,19 @@
               ctx.fillText(b.label, bx + 36, 298);
             });
             ctx.textAlign = 'left';
-            const exceed = If1 > If3;
+            const exceed = If1 > If3 + 1e-9;
             setMetrics(scope.querySelector('#scMetrics'), [
               { k: '三相 f⁽³⁾', v: `${fmt(If3, 2)} p.u.` },
               { k: '单相接地 f⁽¹⁾', v: `${fmt(If1, 2)} p.u.`, cls: exceed ? 'bad' : 'good' },
               { k: '两相 f⁽²⁾ / f⁽³⁾', v: fmt(If2 / If3, 3) },
-              { k: '两相接入地 3I₀', v: `${fmt(I0g, 2)} p.u.` }
+              { k: '两相接地 3I₀', v: `${fmt(I0g, 2)} p.u.` }
             ]);
-            status.className = 'lab-status ' + (exceed ? 'warn' : 'ok');
-            status.textContent = exceed
-              ? `🔥 重点红线出现！因 X₀* (${fmt(st.x0, 2)}) 足够小，单相接地 f⁽¹⁾ = ${fmt(If1, 2)} 已反超三相短路 f⁽³⁾ = ${fmt(If3, 2)}！`
-              : `当前三相短路最大（f⁽³⁾ = ${fmt(If3, 2)} > f⁽¹⁾ = ${fmt(If1, 2)}）。把 X₀* 拖到 < ${fmt(2 * st.x1 - st.x2, 2)} 即可看到反超！`;
+            const peak = Math.max(...bars.map(b => b.v));
+            const winners = bars.filter(b => Math.abs(b.v - peak) < 1e-9);
+            status.className = 'lab-status';
+            status.textContent = winners.map(b => b.label).join('、') +
+              (winners.length > 1 ? ' 并列最大' : ' 的故障相电流最大') + '，为 ' + fmt(peak, 3) + ' p.u.（按未舍入值比较）。';
+
           }
         }
         syncMode();
@@ -637,7 +651,7 @@
         const slTop = addSlider(ctrl, { label: '保护动作 t_op', min: 0.05, max: 2.0, step: 0.05, value: st.top, dec: 2, unit: ' s' }, v => { st.top = v; draw(); });
         const slTbr = addSlider(ctrl, { label: '全开断 t_br', min: 0.04, max: 0.16, step: 0.01, value: st.tbr, dec: 2, unit: ' s' }, v => { st.tbr = v; draw(); });
         const slTa = addSlider(ctrl, { label: '时间常数 T_a', min: 0.02, max: 0.12, step: 0.01, value: st.ta, dec: 2, unit: ' s' }, v => { st.ta = v; draw(); });
-        const slIsh = addSlider(ctrl, { label: '冲击电流 i_sh', min: 5, max: 90, step: 0.5, value: st.ish, dec: 1, unit: ' kA' }, v => { st.ish = v; draw(); });
+        const slIsh = addSlider(ctrl, { label: '冲击电流 i_sh', min: 5, max: 90, step: 0.1, value: st.ish, dec: 1, unit: ' kA' }, v => { st.ish = v; draw(); });
         const slInb = addSlider(ctrl, { label: '开关开断 I_Nbr', min: 10, max: 50, step: 1, value: st.inb, dec: 0, unit: ' kA' }, v => { st.inb = v; st.it = v; draw(); });
         const slIes = addSlider(ctrl, { label: '动稳定 i_es', min: 25, max: 125, step: 5, value: st.ies, dec: 0, unit: ' kA' }, v => { st.ies = v; draw(); });
         const status = makeEl('div', 'lab-status');
@@ -905,7 +919,7 @@
     stability: {
       title: '同步发电机功角特性与等面积定则动态仿真',
       tag: '红绿面积判稳',
-      desc: '调节 P_m、三条曲线峰值及切除角 δ_c，实时比较加速面积 S_acc（红）与最大减速面积 S_dec（绿）并算极限切除角！',
+      desc: '调节 P_m、三条曲线峰值及切除角 δ_c，比较故障期间的净加速面积和切除后的净减速能力，观察首摆最大角与极限切除角。',
       mount(root) {
         const defaults = { pm: 0.80, p1: 1.80, p2: 0.60, p3: 1.40, dc: 70 };
         const st = { ...defaults };
@@ -923,7 +937,7 @@
         const slP1 = addSlider(ctrl, { label: '正常峰值 P_I', min: 1.20, max: 2.50, step: 0.05, value: st.p1, dec: 2, unit: '' }, v => { st.p1 = v; draw(); });
         const slP2 = addSlider(ctrl, { label: '故障峰值 P_II', min: 0.00, max: 1.10, step: 0.05, value: st.p2, dec: 2, unit: '' }, v => { st.p2 = v; draw(); });
         const slP3 = addSlider(ctrl, { label: '切除峰值 P_III', min: 0.85, max: 2.20, step: 0.05, value: st.p3, dec: 2, unit: '' }, v => { st.p3 = v; draw(); });
-        const slDc = addSlider(ctrl, { label: '切除角 δ_c', min: 30, max: 130, step: 1, value: st.dc, dec: 0, unit: '°' }, v => { st.dc = v; draw(); });
+        const slDc = addSlider(ctrl, { label: '切除角 δ_c', min: 0, max: 180, step: 0.1, value: st.dc, dec: 1, unit: '°' }, v => { st.dc = v; draw(); });
         const status = makeEl('div', 'lab-status');
         ctrl.appendChild(status);
         const rstRow = makeEl('div', 'lab-reset-row');
@@ -944,41 +958,68 @@
           const toY = p => y0 + ph - (p / PmaxY) * ph;
           drawGrid(ctx, x0, y0, pw, ph, 6, 5);
 
-          if (st.pm >= st.p1 || st.pm >= st.p3) {
-            scope.querySelector('#stBadge').textContent = '静态失稳！';
+          const eps = 1e-9;
+          const caption = scope.querySelector('.lab-caption');
+          function invalid(title, reason) {
+            scope.querySelector('#stBadge').textContent = title;
             status.className = 'lab-status warn';
-            status.textContent = '⚠ 机械功率超过正常或故障后功率极限，无稳定平衡点（必失步）！';
-            setMetrics(scope.querySelector('#stMetrics'), [{ k: '状态', v: '无平衡点', cls: 'bad' }]);
-            return;
+            status.textContent = reason;
+            caption.textContent = '首摆模型要求机械功率恒定，故障降低传输能力，切除后传输能力有所恢复。';
+            setMetrics(scope.querySelector('#stMetrics'), [{ k: '状态', v: title, cls: 'bad' }]);
+            ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Microsoft YaHei",sans-serif';
+            ctx.fillText(title, 100, 154);
           }
+          if (st.pm >= st.p1) return invalid('无稳定初始点', '机械功率须低于故障前峰值，才能从稳定运行点出发。');
+          if (st.pm >= st.p3) return invalid('故障后无稳定平衡点', '切除后传输功率峰值未超过机械功率，无法形成有效减速区。');
+          if (st.p2 >= st.p3 || st.p2 >= st.p1) return invalid('不符合首摆模型', '请将故障中峰值设得低于故障前和切除后峰值。');
           const d0r = Math.asin(st.pm / st.p1), d0 = deg(d0r);
-          const dhr = Math.PI - Math.asin(st.pm / st.p3), dh = deg(dhr);
+          const ds = Math.asin(st.pm / st.p3), dhr = Math.PI - ds, dh = deg(dhr);
           const dcr = rad(st.dc);
-          const Sacc = Math.max(0, st.pm * (dcr - d0r) + st.p2 * (Math.cos(dcr) - Math.cos(d0r)));
-          const Sdec = st.dc < dh ? Math.max(0, -st.pm * (dhr - dcr) + st.p3 * (Math.cos(dcr) - Math.cos(dhr))) : 0;
-          const cosCr = (st.pm * (dhr - d0r) + st.p3 * Math.cos(dhr) - st.p2 * Math.cos(d0r)) / Math.max(0.01, st.p3 - st.p2);
-          const dCrit = (cosCr >= -1 && cosCr <= 1) ? deg(Math.acos(cosCr)) : NaN;
-          const stable = Sdec >= Sacc && st.dc > d0 && st.dc < dh;
+          if (dcr < d0r - eps) return invalid('切除角过小', `初始角 δ₀ = ${fmt(d0, 2)}°。首摆向前时，切除角不能小于初始角。`);
+          // Signed work in radians. If fault power exceeds Pm, check the FIRST
+          // turning point even if the work subsequently becomes positive again.
+          const work = x => st.pm * (x - d0r) + st.p2 * (Math.cos(x) - Math.cos(d0r));
+          function root(fn, lo, hi) {
+            for (let i = 0; i < 55; ++i) {
+              const m = (lo + hi) / 2;
+              if (fn(m) < 0) lo = m; else hi = m;
+            }
+            return (lo + hi) / 2;
+          }
+          let limit = Math.PI;
+          if (st.p2 > st.pm) {
+            const low = Math.asin(st.pm / st.p2), high = Math.PI - low;
+            if (work(high) <= eps) {
+              limit = work(high) < -eps ? root(x => -work(x), low, high) : high;
+              if (dcr > limit + eps || (Math.abs(work(high)) <= eps && dcr >= high - eps))
+                return invalid('首摆不可达', `故障持续时，首摆上限约为 ${fmt(deg(limit), 2)}°，无法在 ${fmt(st.dc, 1)}° 切除。请减小切除角。`);
+            }
+          }
+          const Sacc = work(dcr);
+          const braking = x => st.p3 * (Math.cos(dcr) - Math.cos(x)) - st.pm * (x - dcr);
+          const Sdec = dcr <= dhr ? braking(dhr) : 0;
+          const margin = Sdec - Sacc;
+          const stable = dcr < dhr && margin > eps;
+          const critical = dcr <= dhr + eps && Math.abs(margin) <= eps;
+          const cosCr = (st.pm * (dhr - d0r) + st.p3 * Math.cos(dhr) - st.p2 * Math.cos(d0r)) / (st.p3 - st.p2);
+          const cr = Math.acos(Math.min(1, Math.max(-1, cosCr)));
+          const dCrit = cr >= d0r - eps && cr <= Math.min(limit, dhr) + eps ? deg(cr) : NaN;
+          const turn = stable ? root(x => braking(x) - Sacc, Math.max(ds, dcr), dhr) : null;
           const Kp = ((st.p1 - st.pm) / st.pm) * 100;
+          caption.textContent = '蓝线为故障前，红线为故障中，绿线为切除后，黄线为机械功率。红色面积计加速，绿色面积计减速。两阶段均按带符号积分计算。';
 
-          // Fill S_acc (red)
-          if (st.dc > d0) {
-            ctx.fillStyle = 'rgba(244,63,94,0.34)';
-            ctx.beginPath();
-            ctx.moveTo(toX(d0), toY(st.pm));
-            for (let d = d0; d <= st.dc; d += 1) ctx.lineTo(toX(d), toY(st.p2 * Math.sin(rad(d))));
-            ctx.lineTo(toX(st.dc), toY(st.pm));
-            ctx.closePath(); ctx.fill();
+          function shade(a, b, amp) {
+            if (a >= b) return;
+            for (let x = a; x < b; x += 0.25) {
+              const y = Math.min(b, x + 0.25);
+              const p = amp * Math.sin(rad((x + y) / 2));
+              ctx.fillStyle = p < st.pm ? 'rgba(244,63,94,.34)' : 'rgba(34,197,94,.32)';
+              ctx.fillRect(toX(x), toY(st.pm), toX(y) - toX(x), toY(p) - toY(st.pm));
+            }
           }
-          // Fill S_dec (green)
-          if (st.dc < dh) {
-            ctx.fillStyle = 'rgba(34,197,94,0.32)';
-            ctx.beginPath();
-            ctx.moveTo(toX(st.dc), toY(st.pm));
-            for (let d = st.dc; d <= dh; d += 1) ctx.lineTo(toX(d), toY(st.p3 * Math.sin(rad(d))));
-            ctx.lineTo(toX(dh), toY(st.pm));
-            ctx.closePath(); ctx.fill();
-          }
+          shade(d0, st.dc, st.p2);
+          shade(st.dc, dh, st.p3);
+
           // Curves
           const drawSin = (amp, col, lw = 2.4) => {
             ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
@@ -999,11 +1040,11 @@
             ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
             ctx.beginPath(); ctx.moveTo(toX(d), y0); ctx.lineTo(toX(d), y0 + ph); ctx.stroke(); ctx.setLineDash([]);
             ctx.fillStyle = col; ctx.font = 'bold 11.5px Consolas,monospace';
-            ctx.fillText(label, toX(d) - 12, y0 + ph + 16);
+            ctx.fillText(label, Math.min(568, toX(d) - 12), y0 + ph + (label.startsWith("δc") ? 32 : 15));
           };
-          markV(d0, '#93c5fd', `δ₀=${fmt(d0, 0)}°`);
-          markV(st.dc, '#fde047', `δc=${fmt(st.dc, 0)}°`);
-          markV(dh, '#86efac', `δh=${fmt(dh, 0)}°`);
+          markV(d0, '#93c5fd', `δ₀=${fmt(d0, 1)}°`);
+          markV(st.dc, '#fde047', `δc=${fmt(st.dc, 1)}°`);
+          markV(dh, '#86efac', `δh=${fmt(dh, 1)}°`);
           if (Number.isFinite(dCrit)) {
             ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 1.5; ctx.setLineDash([2, 3]);
             ctx.beginPath(); ctx.moveTo(toX(dCrit), y0 + 18); ctx.lineTo(toX(dCrit), y0 + ph); ctx.stroke(); ctx.setLineDash([]);
@@ -1011,17 +1052,26 @@
             ctx.fillText(`δcr=${fmt(dCrit, 1)}°`, toX(dCrit) - 22, y0 + 12);
           }
 
-          scope.querySelector('#stBadge').textContent = stable ? '✓ 暂态稳定' : '✗ 失步告警';
+          const state = critical ? '临界稳定' : stable ? '暂态稳定' : '暂态失步';
+          const cls = stable ? 'good' : critical ? '' : 'bad';
+          scope.querySelector('#stBadge').textContent = state;
           setMetrics(scope.querySelector('#stMetrics'), [
-            { k: '加速面积 S_acc', v: fmt(Sacc, 3), cls: stable ? '' : 'bad' },
-            { k: '最大减速 S_dec', v: fmt(Sdec, 3), cls: stable ? 'good' : 'bad' },
-            { k: '极限切除角 δ_cr', v: Number.isFinite(dCrit) ? `${fmt(dCrit, 2)}°` : '—' },
-            { k: '静稳储备 K_p', v: `${fmt(Kp, 1)}%` }
+            { k: '故障中净加速面积', v: fmt(Sacc, 4) },
+            { k: '最大可用净减速面积', v: fmt(Sdec, 4), cls },
+            { k: '极限切除角 δ_cr', v: Number.isFinite(dCrit) ? fmt(dCrit, 2) + '°' : '可达区间内无临界角' },
+            { k: '首摆最大角', v: stable ? fmt(deg(turn), 2) + '°' : critical ? '趋近 δh' : '失步' },
+            { k: '不稳定平衡角 δh', v: fmt(dh, 2) + '°' },
+            { k: '静稳储备 K_p', v: fmt(Kp, 1) + '%' }
           ]);
           status.className = 'lab-status ' + (stable ? 'ok' : 'warn');
-          status.textContent = stable
-            ? `✓ 暂态稳定！S_dec (${fmt(Sdec, 3)}) ≥ S_acc (${fmt(Sacc, 3)})，功角将在 δ_h=${fmt(dh, 1)}° 前刹住并回摆！（极限角 δ_cr=${fmt(dCrit, 1)}°）`
-            : `⚠ 暂态失步！加速面积 (${fmt(Sacc, 3)}) > 最大减速面积 (${fmt(Sdec, 3)})，必须加快保护切除速度使 δ_c ≤ ${Number.isFinite(dCrit) ? fmt(dCrit, 1) + '°' : '减小故障时间'}！`;
+          const atRest = Math.abs(dcr - ds) < eps && Math.abs(Sacc) < eps;
+          status.textContent = (Math.abs(dcr - d0r) < eps ? '瞬时切除。' : '') +
+            (critical ? '临界稳定。两面积相等，理想无阻尼模型中转子趋近不稳定平衡点。'
+              : stable ? (atRest ? '切除后处于稳定平衡点。' :
+                `暂态稳定。首摆至 ${fmt(deg(turn), 2)}° 后回摆，未达到 δh = ${fmt(dh, 2)}°。`)
+              : dcr >= dhr ? '切除时已达到或越过不稳定平衡角，且无法回摆。'
+              : '暂态失步。故障中积累的动能超过切除后的净减速能力。');
+
         }
         draw();
       }
@@ -1045,10 +1095,10 @@
         grid.append(ctrl, scope);
         root.appendChild(grid);
 
-        const slXs1 = addSlider(ctrl, { label: '最小电抗 X_s.min', min: 2, max: 16, step: 0.5, value: st.xsMin, dec: 1, unit: ' Ω' }, v => { st.xsMin = v; if (st.xsMax < v) { st.xsMax = v; slXs2.set(v); } draw(); });
-        const slXs2 = addSlider(ctrl, { label: '最大电抗 X_s.max', min: 4, max: 24, step: 0.5, value: st.xsMax, dec: 1, unit: ' Ω' }, v => { st.xsMax = Math.max(v, st.xsMin); draw(); });
+        const slXs1 = addSlider(ctrl, { label: '最小电抗 X_s.min', min: 2, max: 16, step: 0.5, value: st.xsMin, dec: 1, unit: ' Ω' }, v => { st.xsMin = v; slXs2.input.min = Math.max(4, v); if (st.xsMax < v) { st.xsMax = v; slXs2.set(v); } draw(); });
+        const slXs2 = addSlider(ctrl, { label: '最大电抗 X_s.max', min: Math.max(4, st.xsMin), max: 24, step: 0.5, value: st.xsMax, dec: 1, unit: ' Ω' }, v => { st.xsMax = Math.max(v, st.xsMin); draw(); });
         const slLAB = addSlider(ctrl, { label: '本线 AB 长度', min: 10, max: 80, step: 2, value: st.lAB, dec: 0, unit: ' km' }, v => { st.lAB = v; draw(); });
-        const slLBC = addSlider(ctrl, { label: '下级 BC 长度', min: 15, max: 100, step: 2, value: st.lBC, dec: 0, unit: ' km' }, v => { st.lBC = v; draw(); });
+        const slLBC = addSlider(ctrl, { label: '下级 BC 长度', min: 15, max: 100, step: 1, value: st.lBC, dec: 0, unit: ' km' }, v => { st.lBC = v; draw(); });
         const slIL = addSlider(ctrl, { label: '最大负荷 I_L.max', min: 100, max: 600, step: 10, value: st.ilMax, dec: 0, unit: ' A' }, v => { st.ilMax = v; draw(); });
         const status = makeEl('div', 'lab-status');
         ctrl.appendChild(status);
@@ -1057,7 +1107,7 @@
         rstBtn.type = 'button';
         rstBtn.onclick = () => {
           Object.assign(st, defaults);
-          slXs1.set(st.xsMin); slXs2.set(st.xsMax); slLAB.set(st.lAB); slLBC.set(st.lBC); slIL.set(st.ilMax); draw();
+          slXs2.input.min = Math.max(4, st.xsMin); slXs1.set(st.xsMin); slXs2.set(st.xsMax); slLAB.set(st.lAB); slLBC.set(st.lBC); slIL.set(st.ilMax); draw();
         };
         rstRow.appendChild(rstBtn); ctrl.appendChild(rstRow);
 
